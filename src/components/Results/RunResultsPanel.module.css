@@ -1,0 +1,273 @@
+.stack,
+.errorStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.backBtn,
+.rowActionBtn,
+.pageBtn {
+  width: auto !important;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.runHeader,
+.studentsHeader,
+.drawerHeader,
+.paginationRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.runTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.title {
+  font-size: 1.8rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.hint {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.mutedText {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.metaItem,
+.metaItemWide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.metaItemWide {
+  grid-column: 1 / -1;
+}
+
+.metaItem dd,
+.metaItemWide dd {
+  margin: 0;
+}
+
+.metaLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.metaValue {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  word-break: break-word;
+  margin: 0;
+}
+
+.searchBox {
+  min-width: 24rem;
+  flex: 0 1 32rem;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 4.1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 0.95rem;
+  border: 1px solid var(--border);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 72rem;
+  background-color: var(--surface);
+}
+
+.table th,
+.table td {
+  padding: 1.15rem 1.3rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.3rem;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.table th {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background-color: var(--background);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.monoCell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+
+.nameCell {
+  min-width: 18rem;
+}
+
+.studentName {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.accessPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+}
+
+.accessBlocked {
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.accessAllowed {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.accessPillText {
+  font-size: 1.1rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.subjectDrawer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  background-color: var(--background);
+}
+
+.drawerTitle {
+  font-size: 1.5rem !important;
+  color: var(--tertiary);
+  margin: 0 0 0.25rem;
+}
+
+.missingBadge {
+  display: inline-block;
+  margin-left: 0.7rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.paginationBtns {
+  display: flex;
+  gap: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.8rem 1.5rem;
+  }
+
+  .searchBox {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}

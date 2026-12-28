@@ -1,0 +1,219 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(56rem, 78dvh, 72rem);
+  display: flex;
+  align-items: center;
+  padding: 7.2rem 2.4rem;
+  background-color: var(--tertiary-darker);
+  border-bottom: 1px solid var(--border);
+}
+
+.heroBgImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  z-index: 0;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(27, 18, 13, 0.92) 0%,
+      rgba(27, 18, 13, 0.84) 36%,
+      rgba(40, 28, 21, 0.56) 64%,
+      rgba(40, 28, 21, 0.22) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(27, 18, 13, 0.35) 0%,
+      transparent 28%,
+      rgba(27, 18, 13, 0.45) 100%
+    );
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 128rem;
+  margin: 0 auto;
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  max-width: 62rem;
+  animation: fadeSlideUp 0.55s ease both;
+}
+
+.headline {
+  font-size: clamp(3.4rem, 4.6vw, 5.4rem) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.025em;
+  color: var(--text-inverse);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
+  margin: 0;
+}
+
+.subheadline {
+  font-size: 1.65rem !important;
+  line-height: 1.68;
+  color: color-mix(in srgb, var(--text-inverse) 88%, transparent);
+  max-width: 56rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  margin: 0;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 0.4rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.4rem 2.4rem;
+  border-radius: 1rem;
+  background-color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+  color: var(--text-inverse);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.primaryCta:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 2.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--surface);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.secondaryCta:hover {
+  background-color: var(--background);
+}
+
+.primaryCta:focus-visible,
+.secondaryCta:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.highlightStrip {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.8rem 0 0;
+  margin: 0.4rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-inverse) 22%, transparent);
+}
+
+.highlightItem {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.highlightItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--secondary);
+}
+
+.highlightText {
+  font-size: 1.3rem !important;
+  color: color-mix(in srgb, var(--text-inverse) 86%, transparent);
+  margin: 0;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copyCol {
+    animation: none;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+    padding: 6.4rem 2rem;
+  }
+
+  .heroBgImage {
+    object-position: center center;
+  }
+
+  .scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(27, 18, 13, 0.86) 0%,
+      rgba(27, 18, 13, 0.82) 60%,
+      rgba(27, 18, 13, 0.9) 100%
+    );
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 4.8rem 1.6rem;
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    justify-content: center;
+  }
+}

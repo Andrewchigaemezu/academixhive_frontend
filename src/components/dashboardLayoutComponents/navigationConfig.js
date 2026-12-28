@@ -113,9 +113,17 @@ export const DASHBOARD_NAV_ITEMS = [
   },
   {
     id: "results",
-    label: "Results",
+    label: "Results & Computation",
     to: "/dashboard/results",
     icon: "results",
+    allowedRoles: [ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ICT_ADMIN],
+    requiredPermissions: [
+      "manage_result_computation",
+      "view_results",
+      "publish_results",
+      "unpublish_results",
+      "block_result_access",
+    ],
   },
   {
     id: "finance",

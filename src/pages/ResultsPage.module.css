@@ -1,0 +1,112 @@
+.foundationCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.4rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.stageBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  background-color: var(--primary-lighter);
+  color: var(--primary-dark);
+}
+
+.stageBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.contextBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--text-secondary);
+}
+
+.contextBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.panelTitle {
+  font-size: 1.85rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.panelBody {
+  font-size: 1.4rem !important;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 72rem;
+  margin: 0;
+}
+
+.mutedText {
+  font-size: 1.4rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+  gap: 1.2rem;
+  margin: 0.4rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.metaItem dd {
+  margin: 0;
+}
+
+.metaLabel {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.metaValue {
+  font-size: 1.25rem !important;
+  color: var(--tertiary);
+  word-break: break-word;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .foundationCard {
+    padding: 1.8rem 1.6rem;
+  }
+}
+

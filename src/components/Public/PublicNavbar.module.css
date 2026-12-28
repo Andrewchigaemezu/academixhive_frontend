@@ -1,0 +1,286 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.9rem 1.4rem;
+  border-radius: 0.7rem;
+  background-color: var(--tertiary);
+  color: var(--text-inverse);
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  left: 1.6rem;
+}
+
+.inner {
+  max-width: 128rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+  height: 7.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  text-decoration: none;
+  color: var(--tertiary);
+  flex-shrink: 0;
+  border-radius: 0.8rem;
+  transition: opacity 0.15s ease;
+}
+
+.brand:hover {
+  opacity: 0.9;
+}
+
+.brand:focus-visible,
+.navLink:focus-visible,
+.loginBtn:focus-visible,
+.registerBtn:focus-visible,
+.menuButton:focus-visible,
+.mobileLink:focus-visible,
+.mobileLoginBtn:focus-visible,
+.mobileRegisterBtn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 0.95rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.brandMark svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--tertiary);
+}
+
+.brandSub {
+  font-size: 1.05rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navLink {
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navLink:hover {
+  background-color: var(--background);
+  color: var(--tertiary);
+}
+
+.navLinkActive {
+  color: var(--primary);
+  background-color: var(--primary-lighter);
+}
+
+.navText {
+  font-size: 1.35rem !important;
+  font-weight: 600;
+  color: inherit;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.desktopActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.65rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.loginBtn:hover {
+  border-color: var(--tertiary);
+  background-color: var(--background);
+}
+
+.registerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.registerBtn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.actionText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  cursor: pointer;
+}
+
+.menuButton svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.mobileDrawer {
+  display: none;
+  padding: 1.4rem 2.4rem 2.2rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+}
+
+.mobileLink {
+  padding: 1rem 1.2rem;
+  border-radius: 0.8rem;
+  text-decoration: none;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+.mobileActions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.mobileLoginBtn,
+.mobileRegisterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem 1.6rem;
+  border-radius: 0.85rem;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.mobileLoginBtn {
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--tertiary);
+}
+
+.mobileRegisterBtn {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+@media (max-width: 960px) {
+  .desktopNav,
+  .desktopActions {
+    display: none;
+  }
+
+  .menuButton,
+  .mobileDrawer {
+    display: flex;
+  }
+
+  .mobileDrawer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    padding: 0 1.6rem;
+  }
+
+  .mobileDrawer {
+    padding: 1.2rem 1.6rem 2rem;
+  }
+}

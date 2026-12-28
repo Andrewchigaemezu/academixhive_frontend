@@ -122,6 +122,12 @@
   overflow-y: auto;
   overflow-x: visible;
   padding: 1.8rem 1.2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.navContainer::-webkit-scrollbar {
+  display: none;
 }
 
 .sectionHeader {
@@ -249,48 +255,6 @@
 .subNavLabel {
   font-size: 1.25rem !important;
   color: inherit;
-}
-
-.sidebarFooter {
-  padding: 1.4rem 1.2rem;
-  border-top: 1px solid color-mix(in srgb, var(--text-inverse) 12%, transparent);
-}
-
-.footerCard {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.2rem;
-  border-radius: 0.9rem;
-  background-color: var(--tertiary-dark);
-  border: 1px solid color-mix(in srgb, var(--text-inverse) 8%, transparent);
-}
-
-.statusIndicator {
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background-color: var(--supporting);
-  flex-shrink: 0;
-}
-
-.footerText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.footerTitle {
-  font-size: 1.25rem !important;
-  font-weight: 600;
-  color: var(--text-inverse);
-  white-space: nowrap;
-}
-
-.footerSubtitle {
-  font-size: 1.1rem !important;
-  color: color-mix(in srgb, var(--text-inverse) 65%, transparent);
-  white-space: nowrap;
 }
 
 @media (max-width: 768px) {

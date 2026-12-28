@@ -1,0 +1,219 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.headerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 2.2rem 2.4rem 0;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--primary) 6%, var(--surface)) 100%
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.headerCardCompact {
+  padding-bottom: 2.2rem;
+}
+
+.headerTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 74rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.moduleBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--tertiary);
+  color: var(--text-inverse);
+}
+
+.moduleBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.schoolBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--supporting) 30%, transparent);
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.schoolBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.heading {
+  font-size: 2.3rem !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.tabBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.2rem;
+}
+
+.tabButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.6rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 0.7rem 0.7rem 0 0;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabButton:hover {
+  background-color: var(--background);
+  color: var(--tertiary);
+}
+
+.tabButtonActive {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background-color: var(--background);
+}
+
+.tabIcon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+}
+
+.tabText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.workspaceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.4rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.workspaceTitle {
+  font-size: 1.8rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.workspaceBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.loadBtn {
+  width: auto !important;
+}
+
+.schoolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
+  gap: 1.2rem;
+}
+
+.schoolChoiceBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.schoolChoiceBtn:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-lighter);
+}
+
+.choiceName {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.choiceMeta {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.emptySchoolText {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .headerCard {
+    padding: 1.8rem 1.6rem 0;
+  }
+
+  .headerCardCompact {
+    padding-bottom: 1.8rem;
+  }
+}
+

@@ -31,6 +31,7 @@ import FormTeacherAssignmentsPage, {
 import ForgotPasswordPage, {
   loader as forgotPasswordLoader,
 } from "./pages/ForgotPasswordPage";
+import LandingPage from "./pages/LandingPage";
 import LoginPage, { loader as loginLoader } from "./pages/LoginPage";
 import MyTeachingAssignmentsPage, {
   loader as myTeachingAssignmentsLoader,
@@ -46,6 +47,9 @@ import ResetPasswordPage, {
 import ResultConfigurationPage, {
   loader as resultConfigurationLoader,
 } from "./pages/ResultConfigurationPage";
+import ResultsPage, {
+  loader as resultsLoader,
+} from "./pages/ResultsPage";
 import SchoolApplicationDetailsPage, {
   loader as schoolApplicationDetailsLoader,
 } from "./pages/SchoolApplicationDetailsPage";
@@ -108,7 +112,7 @@ const router = createBrowserRouter([
       // { path: "about", element: <AboutPage /> },
       {
         index: true,
-        element: null,
+        element: <LandingPage />,
       },
       {
         path: "apply",
@@ -311,6 +315,11 @@ const router = createBrowserRouter([
         path: "result-configuration",
         element: <ResultConfigurationPage />,
         loader: resultConfigurationLoader,
+      },
+      {
+        path: "results",
+        element: <ResultsPage />,
+        loader: resultsLoader,
       },
       {
         path: "*",

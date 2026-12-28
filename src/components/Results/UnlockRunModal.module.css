@@ -1,0 +1,123 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contextGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.contextRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.contextRow dd {
+  margin: 0;
+}
+
+.label {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.value {
+  font-size: 1.3rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.warningBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--warning, #d97706) 35%, transparent);
+  background-color: color-mix(in srgb, var(--warning, #d97706) 8%, var(--surface));
+}
+
+.warningTitle {
+  font-size: 1.3rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.warningList {
+  margin: 0;
+  padding-left: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.warningItem {
+  font-size: 1.25rem !important;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 7.4rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 0.4rem;
+}
+
+.actionBtn {
+  width: auto !important;
+}
+
+@media (max-width: 600px) {
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .actionBtn {
+    width: 100% !important;
+  }
+}

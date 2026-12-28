@@ -1,0 +1,143 @@
+.section {
+  padding: 7.6rem 2.4rem;
+  background-color: var(--background);
+}
+
+.inner {
+  max-width: 128rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+}
+
+.heroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 4.4rem;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.eyebrow {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--supporting-dark);
+  margin: 0;
+}
+
+.heading {
+  font-size: clamp(2.6rem, 3.2vw, 3.6rem) !important;
+  line-height: 1.22;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subheading {
+  font-size: 1.55rem !important;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.visualCard {
+  border-radius: 1.8rem;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.overviewImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.capabilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(23.5rem, 1fr));
+  gap: 1.8rem;
+}
+
+.capCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 2.2rem 2.1rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.capCard:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--supporting) 45%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.capHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.capIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.capTitle {
+  font-size: 1.5rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.capDetail {
+  font-size: 1.32rem !important;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capCard {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .heroSplit {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 5.4rem 1.6rem;
+  }
+}

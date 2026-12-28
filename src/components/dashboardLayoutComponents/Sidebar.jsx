@@ -266,16 +266,6 @@ function Sidebar({
             ))}
           </ul>
         </nav>
-
-        <div className={styles.sidebarFooter}>
-          <div className={styles.footerCard}>
-            <span className={styles.statusIndicator} aria-hidden="true" />
-            <div className={styles.footerText}>
-              <P12 className={styles.footerTitle}>AcademixHive Portal</P12>
-              <P12 className={styles.footerSubtitle}>Role-aware navigation ready</P12>
-            </div>
-          </div>
-        </div>
       </aside>
     </>
   );

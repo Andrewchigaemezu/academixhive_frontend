@@ -1,0 +1,233 @@
+.section {
+  padding: 7.6rem 2.4rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 128rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5.6rem;
+}
+
+.headerBlock {
+  max-width: 72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.eyebrow {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.heading {
+  font-size: clamp(2.6rem, 3.2vw, 3.6rem) !important;
+  line-height: 1.22;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subheading {
+  font-size: 1.5rem !important;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.rowsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6.4rem;
+}
+
+.featureRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4.8rem;
+}
+
+.featureRowReverse .mediaPane {
+  order: 2;
+}
+
+.featureRowReverse .textPane {
+  order: 1;
+}
+
+.mediaPane {
+  border-radius: 1.8rem;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  box-shadow: var(--shadow-md);
+}
+
+.featureImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.textPane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.featureBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--primary-lighter);
+  color: var(--primary-dark);
+}
+
+.featureBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.featureTitle {
+  font-size: clamp(2.2rem, 2.5vw, 2.8rem) !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.featureBody {
+  font-size: 1.48rem !important;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.bulletList {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bulletItem {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.bulletItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: var(--supporting);
+}
+
+.bulletText {
+  font-size: 1.38rem !important;
+  line-height: 1.52;
+  color: var(--text);
+  margin: 0;
+}
+
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.secondaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 2.6rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.secondaryCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.secondaryTag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.secondaryTagText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.secondaryTitle {
+  font-size: 1.75rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.secondaryBody {
+  font-size: 1.38rem !important;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondaryCard {
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .featureRow {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .featureRowReverse .mediaPane,
+  .featureRowReverse .textPane {
+    order: initial;
+  }
+
+  .secondaryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 5.4rem 1.6rem;
+  }
+
+  .rowsStack {
+    gap: 4.4rem;
+  }
+}
