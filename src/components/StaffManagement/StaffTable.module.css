@@ -1,0 +1,243 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead tr {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 1.45rem 2rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.thLabel {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.14s ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background-color: var(--surface-hover);
+}
+
+.nameCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.nameLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.nameLink:hover .staffName {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.nameLink:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+
+.staffName {
+  font-size: 1.4rem !important;
+  line-height: 1.35;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.selfBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--background-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.selfBadgeText {
+  font-size: 1.05rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.cellText {
+  font-size: 1.3rem !important;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionsCell {
+  text-align: right;
+}
+
+.actionRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.viewLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--tertiary);
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.viewLink:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.viewLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.toggleBtn {
+  min-height: 3.4rem;
+  padding: 0.55rem 1.2rem;
+  font-size: 1.25rem;
+}
+
+.deactivateBtn {
+  border-color: color-mix(in srgb, var(--danger) 36%, transparent);
+  color: var(--danger-dark);
+}
+
+.deactivateBtn:hover:not(:disabled) {
+  background-color: var(--error-light);
+  border-color: var(--danger);
+}
+
+.reactivateBtn {
+  background-color: var(--supporting);
+}
+
+.reactivateBtn:hover:not(:disabled) {
+  background-color: var(--supporting-hover);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 4rem 2.4rem;
+}
+
+.emptyTitle {
+  font-size: 1.65rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  max-width: 46rem;
+  margin: 0;
+}
+
+.emptyCreateLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  margin-top: 0.4rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.85rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+.emptyCreateLink:hover {
+  background-color: var(--primary-hover);
+}
+
+.emptyCreateText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.emptyResetBtn {
+  min-height: 3.8rem;
+  padding: 0 1.6rem;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+}
+
+.skeletonRow {
+  height: 4.8rem;
+  border-radius: 0.8rem;
+  background-color: var(--background);
+}

@@ -1,0 +1,238 @@
+.filterCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.8rem 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 28rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1.4rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 4.3rem;
+  padding: 0.95rem 7rem 0.95rem 4.2rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.searchInput::placeholder {
+  color: var(--text-light);
+}
+
+.searchInput:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.clearBtn {
+  position: absolute;
+  right: 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  cursor: pointer;
+}
+
+.clearBtnText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.1rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.85rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.primaryLink {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.primaryLink:hover {
+  background-color: var(--primary-hover);
+}
+
+.secondaryLink {
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--tertiary);
+}
+
+.secondaryLink:hover {
+  background-color: var(--surface-hover);
+}
+
+.primaryLinkText,
+.secondaryLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.dropdownGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  color: var(--tertiary);
+}
+
+.labelText {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.select {
+  width: 100%;
+  min-height: 4.1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--primary);
+}
+
+.select:disabled {
+  background-color: var(--background-alt);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.statusGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.statusTab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.statusTabActive {
+  border-color: var(--primary);
+  background-color: var(--primary-lighter);
+  color: var(--primary-dark);
+}
+
+.statusTabLabel {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.countNote {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0 0 0 0.4rem;
+}
+
+.utilityButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.compactBtn {
+  min-height: 3.5rem;
+  padding: 0.55rem 1.3rem;
+}

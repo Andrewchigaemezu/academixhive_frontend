@@ -1,0 +1,107 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.8rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  margin: 0;
+}
+
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.summaryRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.label {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.dd {
+  margin: 0;
+}
+
+.reference {
+  font-size: 1.45rem !important;
+  color: var(--primary);
+  margin: 0;
+}
+
+.value {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+}
+
+.statusPending {
+  background-color: var(--warning-light);
+  color: var(--secondary-dark);
+}
+
+.statusApproved {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusText {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.loginLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: 1rem 2rem;
+  border-radius: 0.9rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+.loginLink:hover {
+  background-color: var(--primary-hover);
+}
+
+.loginLinkText {
+  font-size: 1.4rem !important;
+  color: inherit;
+  margin: 0;
+}

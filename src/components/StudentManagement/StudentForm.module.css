@@ -1,0 +1,130 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionTitle {
+  font-size: 1.75rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.sectionSubtitle {
+  font-size: 1.25rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr));
+  gap: 1.6rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.label {
+  color: var(--tertiary);
+}
+
+.labelText {
+  font-size: 1.35rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.requiredMark {
+  margin-left: 0.35rem;
+  color: var(--danger);
+}
+
+.select {
+  width: 100%;
+  min-height: 4.4rem;
+  padding: 0.9rem 1.3rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.select:disabled {
+  background-color: var(--background-alt);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.inputError {
+  border-color: var(--danger);
+}
+
+.errorText {
+  font-size: 1.2rem !important;
+  color: var(--danger);
+  margin: 0;
+}
+
+.photoNotice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 0.9rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+}
+
+.photoTitle {
+  font-size: 1.3rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.photoCopy {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn {
+  min-height: 4.2rem;
+  padding: 0 2rem;
+}

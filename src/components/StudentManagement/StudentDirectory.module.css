@@ -1,0 +1,29 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.scopeNotice {
+  padding: 1.2rem 1.6rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.scopeNoticeText {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.retryBtn {
+  min-height: 4rem;
+  padding: 0 1.8rem;
+}

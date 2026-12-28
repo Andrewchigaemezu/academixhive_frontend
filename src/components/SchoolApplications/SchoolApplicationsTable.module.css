@@ -1,0 +1,223 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead tr {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 1.5rem 2.2rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.thLabel {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.14s ease;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background-color: var(--surface-hover);
+}
+
+.refLink,
+.nameLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.refLink:hover .refCode,
+.nameLink:hover .schoolName {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.refCode {
+  font-size: 1.25rem !important;
+  color: var(--primary);
+  margin: 0;
+}
+
+.schoolName {
+  font-size: 1.4rem !important;
+  line-height: 1.35;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.cellText {
+  font-size: 1.3rem !important;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+}
+
+.statusPending {
+  background-color: var(--warning-light);
+  color: var(--secondary-dark);
+}
+
+.statusApproved {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusRejected {
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.statusText {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
+
+.actionsCell {
+  text-align: right;
+}
+
+.reviewLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.3rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.reviewLink:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.reviewLink:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.reviewLinkText {
+  font-size: 1.2rem !important;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 4.2rem 2.4rem;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 1.6rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 44rem;
+  margin: 0;
+}
+
+.emptyResetBtn {
+  min-height: 3.8rem !important;
+  font-size: 1.3rem !important;
+  margin-top: 0.6rem;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+}
+
+.skeletonRow {
+  height: 5rem;
+  border-radius: 0.9rem;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+.noteBar {
+  padding: 1.2rem 1.8rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.noteText {
+  font-size: 1.2rem !important;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+}

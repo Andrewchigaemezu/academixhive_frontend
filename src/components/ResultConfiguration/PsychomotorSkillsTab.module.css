@@ -1,0 +1,315 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem;
+  padding: 2.4rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 64rem;
+}
+
+.title {
+  font-size: 1.8rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+}
+
+.primaryBtn,
+.smallBtn {
+  width: auto !important;
+}
+
+.smallBtn {
+  min-height: 3.4rem !important;
+  padding: 0 1.2rem !important;
+  font-size: 1.25rem !important;
+}
+
+.contextGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.2rem;
+}
+
+.scaleCard,
+.exampleCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.3rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.scaleTitle,
+.exampleTitle {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.scaleItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.scalePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+}
+
+.scaleNum {
+  font-size: 1.2rem !important;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.scaleLabel {
+  font-size: 1.2rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.exampleBody {
+  font-size: 1.3rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.countText {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.filterGroup {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  gap: 0.35rem;
+}
+
+.filterBtn {
+  padding: 0.55rem 1.15rem;
+  border: none;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filterBtnActive {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.filterBtnText {
+  font-size: 1.2rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.errorStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skeletonRow {
+  height: 5rem;
+  border-radius: 0.9rem;
+  background-color: var(--background-alt);
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 2.2rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+}
+
+.emptyTitle {
+  font-size: 1.65rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.emptyAction {
+  margin-top: 0.45rem;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+}
+
+.table {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  background-color: var(--surface);
+}
+
+.table th {
+  text-align: left;
+  padding: 1.15rem 1.3rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+  white-space: nowrap;
+}
+
+.thLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.row td {
+  padding: 1.15rem 1.3rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.row:last-child td {
+  border-bottom: none;
+}
+
+.skillName {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+}
+
+.statusActive {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusInactive {
+  background-color: var(--background-alt);
+  color: var(--muted);
+}
+
+.statusBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.deleteBtn {
+  min-height: 3.4rem;
+  padding: 0 1.15rem;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+  cursor: pointer;
+}
+
+.deleteBtn:hover:not(:disabled) {
+  border-color: var(--error);
+}
+
+.deleteBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.deleteBtnText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .contextGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.8rem 1.6rem;
+  }
+}

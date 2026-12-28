@@ -1,0 +1,24 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badgeText {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
+
+.statusActive {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusInactive {
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}

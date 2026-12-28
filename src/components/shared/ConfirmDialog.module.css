@@ -1,0 +1,69 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  background-color: color-mix(in srgb, var(--tertiary-dark) 58%, transparent);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 46rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.8rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.message {
+  font-size: 1.4rem !important;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 0.4rem;
+}
+
+.actionButton {
+  min-height: 4.1rem !important;
+  padding: 0.9rem 1.8rem !important;
+  font-size: 1.35rem !important;
+}
+
+.dangerButton {
+  background-color: var(--danger) !important;
+  border-color: var(--danger) !important;
+  color: var(--text-inverse) !important;
+}
+
+.dangerButton:hover:not(:disabled) {
+  background-color: var(--danger-dark) !important;
+  border-color: var(--danger-dark) !important;
+}

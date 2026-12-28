@@ -1,0 +1,335 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.toolbarCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.6rem 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.toolbarLeft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 24rem;
+}
+
+.searchInput {
+  flex: 1 1 24rem;
+  min-height: 4rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.filterGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.filterTab {
+  min-height: 3.6rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filterTabActive {
+  background-color: var(--tertiary);
+  border-color: var(--tertiary);
+  color: var(--text-inverse);
+}
+
+.filterTabText {
+  font-size: 1.2rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.toolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.compactBtn {
+  min-height: 3.9rem !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 1.3rem !important;
+}
+
+.tableCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead tr {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 1.4rem 2rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.thText {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.row {
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.entityName {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.codePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+.codePillText {
+  font-size: 1.2rem !important;
+  margin: 0;
+}
+
+.cellMuted {
+  font-size: 1.35rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+}
+
+.statusActive {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusInactive {
+  background-color: var(--background-alt);
+  color: var(--text-secondary);
+}
+
+.statusText {
+  font-size: 1.15rem !important;
+  margin: 0;
+}
+
+.actionsCell {
+  text-align: right;
+}
+
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  cursor: pointer;
+}
+
+.rowBtn:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.rowBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rowBtnText {
+  font-size: 1.2rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.dangerBtn {
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.paginationBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.8rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.rangeText {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.pageButtons {
+  display: inline-flex;
+  gap: 0.7rem;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.detailRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detailLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.detailDd {
+  margin: 0;
+}
+
+.detailValue {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 2.4rem;
+  border-radius: 1.2rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 1.7rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  max-width: 46rem;
+  margin: 0;
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skeletonRow {
+  height: 5.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-hover);
+}

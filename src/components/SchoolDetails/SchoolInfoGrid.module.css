@@ -1,0 +1,93 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.sideStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardTitle {
+  font-size: 1.7rem !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  margin: 0;
+}
+
+.fieldRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fieldLabel {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.fieldDd {
+  margin: 0;
+}
+
+.fieldValue {
+  font-size: 1.4rem !important;
+  line-height: 1.45;
+  color: var(--tertiary);
+  word-break: break-word;
+  margin: 0;
+}
+
+.infoNote {
+  padding: 1.4rem 1.6rem;
+  border-radius: 0.9rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+}
+
+.infoNoteText {
+  font-size: 1.3rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.6rem;
+  }
+}

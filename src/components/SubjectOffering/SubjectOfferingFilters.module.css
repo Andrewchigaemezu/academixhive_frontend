@@ -1,0 +1,97 @@
+.filterCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.8rem 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.selectorGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.label {
+  cursor: pointer;
+}
+
+.labelText {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.select {
+  width: 100%;
+  min-height: 4.2rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--tertiary);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.select:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--primary);
+}
+
+.select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.scopeNote {
+  font-size: 1.2rem !important;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+}
+
+.refreshBtn {
+  min-height: 3.7rem !important;
+  padding: 0.7rem 1.4rem !important;
+  font-size: 1.25rem !important;
+}
+
+@media (max-width: 1120px) {
+  .selectorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .filterCard {
+    padding: 1.6rem;
+  }
+
+  .selectorGrid {
+    grid-template-columns: 1fr;
+  }
+}

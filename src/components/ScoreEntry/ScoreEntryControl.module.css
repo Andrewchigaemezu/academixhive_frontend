@@ -1,0 +1,337 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.controlGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardHeader,
+.historyHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.scopeBadgeGlobal,
+.scopeBadgeClassTerm,
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+}
+
+.scopeBadgeGlobal {
+  background-color: var(--tertiary);
+  color: var(--text-inverse);
+}
+
+.scopeBadgeClassTerm {
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  background-color: var(--primary-lighter);
+  color: var(--primary-dark);
+}
+
+.pillLocked {
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.pillOpen {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.badgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.cardTitle {
+  font-size: 1.75rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.cardSubtitle {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.formStack,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.formStack {
+  gap: 1.3rem;
+}
+
+.selectorRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.1rem;
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.2rem;
+  align-items: end;
+}
+
+.labelText {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.select {
+  min-height: 4.2rem;
+  cursor: pointer;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 6.4rem;
+}
+
+.select:focus,
+.textarea:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.select:disabled,
+.textarea:disabled {
+  background-color: var(--background-alt);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.activeLockBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+  background-color: var(--error-light);
+}
+
+.activeLockTitle {
+  font-size: 1.35rem !important;
+  color: var(--danger-dark);
+  margin: 0;
+}
+
+.activeLockDetail {
+  font-size: 1.35rem !important;
+  color: var(--text);
+  margin: 0;
+}
+
+.activeLockMeta {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.promptBox,
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.6rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+}
+
+.promptText,
+.emptyBody {
+  font-size: 1.3rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.emptyTitle {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.actionBtn,
+.refreshBtn,
+.clearFilterBtn {
+  width: auto !important;
+  min-height: 4rem !important;
+  padding: 0 1.5rem !important;
+  font-size: 1.3rem !important;
+}
+
+.clearFilterCell {
+  display: flex;
+  align-items: flex-end;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skeletonRow {
+  height: 4.8rem;
+  border-radius: 0.9rem;
+  background-color: var(--background-alt);
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+}
+
+.table {
+  width: 100%;
+  min-width: 76rem;
+  border-collapse: collapse;
+  background-color: var(--surface);
+}
+
+.table th {
+  text-align: left;
+  padding: 1.15rem 1.3rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+  white-space: nowrap;
+}
+
+.thLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.row td {
+  padding: 1.15rem 1.3rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.row:last-child td {
+  border-bottom: none;
+}
+
+.targetText {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.reasonCell {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 24rem;
+}
+
+.timestamp {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.liftRowBtn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--primary-dark);
+  cursor: pointer;
+}
+
+.liftRowBtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background-color: var(--primary-lighter);
+}
+
+.liftRowBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.liftRowBtnText {
+  font-size: 1.2rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.mutedDash {
+  font-size: 1.25rem !important;
+  color: var(--muted);
+  margin: 0;
+}

@@ -1,0 +1,139 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.title {
+  font-size: 1.75rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.4rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.label {
+  color: var(--tertiary);
+}
+
+.labelText {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.select {
+  width: 100%;
+  min-height: 4.3rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.select:disabled {
+  background-color: var(--background-alt);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.noOfferingsNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.3rem 1.6rem;
+  border-radius: 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--secondary) 36%, transparent);
+  background-color: var(--warning-light);
+}
+
+.noticeText {
+  font-size: 1.25rem !important;
+  color: var(--secondary-darker);
+  margin: 0;
+}
+
+.offeringLink {
+  color: var(--primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.offeringLink:hover {
+  text-decoration: underline;
+}
+
+.offeringLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.hint {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.submitBtn {
+  min-height: 4.2rem;
+  padding: 0 2rem;
+}

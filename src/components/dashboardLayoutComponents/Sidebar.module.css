@@ -1,0 +1,330 @@
+.backdrop {
+  display: none;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 25.6rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tertiary);
+  color: var(--text-inverse);
+  border-right: 1px solid var(--tertiary-dark);
+  transition: transform 0.25s ease;
+  z-index: 40;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  height: 6.4rem;
+  padding: 0 2rem;
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-inverse) 12%, transparent);
+  background-color: var(--tertiary-dark);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.8rem;
+  transition: opacity 0.15s ease;
+}
+
+.brand:hover {
+  opacity: 0.9;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.brandMark svg {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brandTitle {
+  font-size: 1.65rem !important;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-inverse);
+  white-space: nowrap;
+}
+
+.brandSubtitle {
+  font-size: 1.1rem !important;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--text-inverse) 68%, transparent);
+  white-space: nowrap;
+}
+
+.closeButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--text-inverse) 16%, transparent);
+  background: transparent;
+  color: var(--text-inverse);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.closeButton:hover {
+  background-color: var(--tertiary-hover);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.closeIcon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.navContainer {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: 1.8rem 1.2rem;
+}
+
+.sectionHeader {
+  padding: 0 1.2rem 1rem;
+}
+
+.sectionTitle {
+  font-size: 1.1rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary-light);
+  opacity: 0.85;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: 0.9rem;
+  color: color-mix(in srgb, var(--text-inverse) 82%, transparent);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.navLink:hover {
+  background-color: var(--tertiary-hover);
+  color: var(--text-inverse);
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.navLinkActive {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.navLinkActive:hover {
+  background-color: var(--primary-hover);
+  color: var(--text-inverse);
+}
+
+.navLinkActive::before {
+  content: "";
+  position: absolute;
+  left: -0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.35rem;
+  height: 2rem;
+  border-radius: 999px;
+  background-color: var(--secondary);
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.navIcon {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.navLabel {
+  font-size: 1.4rem !important;
+  font-weight: 500;
+  line-height: 1.3;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.navLinkActive .navLabel {
+  font-weight: 600;
+}
+
+.subNavList {
+  list-style: none;
+  margin-top: 0.4rem;
+  margin-left: 3.4rem;
+  padding-left: 1rem;
+  border-left: 1px solid color-mix(in srgb, var(--text-inverse) 16%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.subNavLink {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  color: color-mix(in srgb, var(--text-inverse) 74%, transparent);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.subNavLink:hover,
+.subNavLinkActive {
+  background-color: var(--tertiary-hover);
+  color: var(--secondary-light);
+}
+
+.subNavLabel {
+  font-size: 1.25rem !important;
+  color: inherit;
+}
+
+.sidebarFooter {
+  padding: 1.4rem 1.2rem;
+  border-top: 1px solid color-mix(in srgb, var(--text-inverse) 12%, transparent);
+}
+
+.footerCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.9rem;
+  background-color: var(--tertiary-dark);
+  border: 1px solid color-mix(in srgb, var(--text-inverse) 8%, transparent);
+}
+
+.statusIndicator {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background-color: var(--supporting);
+  flex-shrink: 0;
+}
+
+.footerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.footerTitle {
+  font-size: 1.25rem !important;
+  font-weight: 600;
+  color: var(--text-inverse);
+  white-space: nowrap;
+}
+
+.footerSubtitle {
+  font-size: 1.1rem !important;
+  color: color-mix(in srgb, var(--text-inverse) 65%, transparent);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--tertiary-darker) 55%, transparent);
+    z-index: 45;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100dvh;
+    width: min(28rem, 84vw);
+    z-index: 50;
+    transform: translateX(-100%);
+    visibility: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebarMobileOpen {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebarHeader {
+    padding: 0 1.6rem;
+  }
+
+  .closeButton {
+    display: inline-flex;
+  }
+}

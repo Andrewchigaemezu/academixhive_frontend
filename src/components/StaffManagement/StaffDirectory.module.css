@@ -1,0 +1,16 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.retryBtn {
+  min-height: 4rem;
+  padding: 0 1.8rem;
+}

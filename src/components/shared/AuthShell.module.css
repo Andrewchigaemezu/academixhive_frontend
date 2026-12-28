@@ -1,0 +1,242 @@
+.pageShell {
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(34rem, 44%) 1fr;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    165deg,
+    var(--primary) 0%,
+    var(--primary-dark) 75%,
+    var(--primary-darker) 100%
+  );
+  color: var(--text-inverse);
+  padding: 4.8rem 4.4rem;
+  border-right: 1px solid var(--primary-dark);
+}
+
+.brandPanelInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.9rem;
+  transition: opacity 0.16s ease;
+}
+
+.brandLink:hover {
+  opacity: 0.92;
+}
+
+.brandLink:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 4px;
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--tertiary) 0%, var(--tertiary-dark) 100%);
+  color: var(--text-inverse);
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  border: 1px solid color-mix(in srgb, var(--secondary) 40%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+.brandWordmarkGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandWordmark {
+  font-size: 2rem !important;
+  line-height: 1.15;
+  color: var(--text-inverse);
+  letter-spacing: -0.02em;
+}
+
+.brandTagline {
+  font-size: 1.15rem !important;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--text-inverse) 70%, transparent);
+}
+
+.heroBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin: auto 0;
+  padding-bottom: 4rem;
+}
+
+.accentRule {
+  width: 5.2rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background-color: var(--secondary);
+}
+
+.heroTitle {
+  font-size: 2.8rem !important;
+  line-height: 1.25;
+  color: var(--text-inverse);
+  letter-spacing: -0.02em;
+}
+
+.heroDescription {
+  font-size: 1.45rem !important;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--text-inverse) 80%, transparent);
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.6rem 2.8rem;
+  background-color: var(--background);
+}
+
+.mobileBrandBar {
+  display: none;
+  width: 100%;
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.mobileBrandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--tertiary);
+}
+
+.mobileBrandBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.85rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.mobileBrandText {
+  font-size: 1.85rem !important;
+  color: var(--tertiary);
+}
+
+.card {
+  width: 100%;
+  max-width: 46rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+  box-shadow: var(--shadow-lg);
+  padding: 3.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.eyebrow {
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.cardTitle {
+  font-size: 2.3rem !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+}
+
+.cardSubtitle {
+  font-size: 1.4rem !important;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.cardFooter {
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .pageShell {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    display: none;
+  }
+
+  .mobileBrandBar {
+    display: flex;
+    justify-content: center;
+  }
+
+  .formColumn {
+    padding: 2.8rem 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 2.4rem 2rem;
+  }
+
+  .cardTitle {
+    font-size: 2rem !important;
+  }
+}

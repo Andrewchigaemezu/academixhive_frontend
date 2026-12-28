@@ -1,0 +1,283 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.directoryCard,
+.detailCard,
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.detailCard {
+  padding: 2rem 2.2rem;
+  gap: 1.4rem;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.detailTitle {
+  font-size: 1.65rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.4rem;
+  margin: 0;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detailLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.detailVal {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.directoryHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 1.8rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.directoryTitle {
+  font-size: 1.7rem !important;
+  color: var(--tertiary);
+  margin: 0 0 0.35rem;
+}
+
+.directorySubtitle {
+  font-size: 1.25rem !important;
+  color: var(--muted);
+  max-width: 60rem;
+  margin: 0;
+}
+
+.filterControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.inlineSelect {
+  min-height: 3.8rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.inlineSelect:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.refreshBtn,
+.smallBtn {
+  min-height: 3.4rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1.25rem;
+}
+
+.dangerLinkBtn {
+  min-height: 3.4rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 1.25rem;
+  color: var(--danger-dark);
+}
+
+.dangerLinkBtn:hover:not(:disabled) {
+  background-color: var(--error-light);
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead tr {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 1.35rem 1.8rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.thLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.row {
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background-color: var(--surface-hover);
+}
+
+.teacherCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.teacherName {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.inactiveTeacherPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--warning-light);
+  color: var(--secondary-darker);
+}
+
+.inactiveTeacherText {
+  font-size: 1.05rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.cellText {
+  font-size: 1.3rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionsCell {
+  text-align: right;
+}
+
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+}
+
+.errorBox {
+  padding: 1.8rem 2rem;
+}
+
+.emptyCard,
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 3.6rem 2.4rem;
+}
+
+.emptyTitle,
+.emptyBoxTitle {
+  font-size: 1.65rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody,
+.emptyBoxBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  max-width: 48rem;
+  margin: 0;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 1.8rem;
+  border-radius: 0.85rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+.ctaLinkText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.skeletonRow {
+  height: 4.4rem;
+  border-radius: 0.8rem;
+  background-color: var(--background);
+}

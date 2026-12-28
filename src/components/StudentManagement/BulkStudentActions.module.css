@@ -1,0 +1,69 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 1.4rem 1.8rem;
+  border-radius: 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+  background-color: var(--primary-lighter);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.countText {
+  font-size: 1.4rem !important;
+  color: var(--primary-darker);
+  margin: 0;
+}
+
+.hintText {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.limitExceeded {
+  color: var(--danger-dark);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn {
+  min-height: 3.6rem;
+  padding: 0.55rem 1.3rem;
+}
+
+.btnText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.deactivateBtn {
+  border-color: color-mix(in srgb, var(--danger) 36%, transparent);
+  color: var(--danger-dark);
+}
+
+.deactivateBtn:hover:not(:disabled) {
+  background-color: var(--error-light);
+}
+
+.reactivateBtn {
+  background-color: var(--supporting);
+}
+
+.reactivateBtn:hover:not(:disabled) {
+  background-color: var(--supporting-hover);
+}

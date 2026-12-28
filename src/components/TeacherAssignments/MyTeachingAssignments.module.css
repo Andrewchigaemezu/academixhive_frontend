@@ -1,0 +1,337 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.headerCard {
+  padding: 2.2rem 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--supporting) 7%, var(--surface)) 100%
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 70rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.moduleBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--tertiary);
+  color: var(--text-inverse);
+}
+
+.moduleBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.readOnlyBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.readOnlyText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.heading {
+  font-size: 2.3rem !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.refreshBtn {
+  min-height: 3.8rem;
+  padding: 0 1.6rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.teacherCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 2rem 2.2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.teacherIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.teacherEyebrow {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.teacherName {
+  font-size: 1.8rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.teacherEmail {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.countsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.countChip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 1rem 1.5rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.countNum {
+  font-size: 1.9rem !important;
+  color: var(--primary);
+  margin: 0;
+}
+
+.countLabel {
+  font-size: 1.15rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.sectionCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sectionHeader {
+  padding: 1.8rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionTitle {
+  font-size: 1.7rem !important;
+  color: var(--tertiary);
+  margin: 0 0 0.3rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.25rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead tr {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 1.35rem 2rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.thLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.row {
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background-color: var(--surface-hover);
+}
+
+.subjectCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.primaryCell {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.codePill {
+  display: inline-flex;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.6rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.codeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.cellText {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  padding: 3.4rem 2.4rem;
+}
+
+.emptyTitle {
+  font-size: 1.6rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.errorStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.8rem;
+  padding: 0 1.5rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  text-decoration: none;
+}
+
+.backLinkText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.skeletonCard {
+  height: 16rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}

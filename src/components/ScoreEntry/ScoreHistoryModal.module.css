@@ -1,0 +1,87 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: color-mix(in srgb, var(--tertiary-darker) 58%, transparent);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 92rem;
+  max-height: 88vh;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 2rem 2.2rem 1.6rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.title {
+  font-size: 1.8rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.standaloneLink {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.standaloneLink:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.standaloneLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.closeBtn {
+  width: auto !important;
+  min-height: 3.7rem !important;
+  padding: 0 1.4rem !important;
+  font-size: 1.3rem !important;
+}
+
+.body {
+  padding: 2rem 2.2rem;
+  overflow-y: auto;
+}

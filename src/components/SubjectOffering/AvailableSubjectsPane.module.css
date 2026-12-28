@@ -1,0 +1,179 @@
+.paneCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.7rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0.25rem 0 0;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.searchInput:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 46rem;
+  overflow-y: auto;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.subjectInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.subjectName {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.codePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--primary);
+}
+
+.codeText {
+  font-size: 1.15rem !important;
+  margin: 0;
+}
+
+.addedBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+  flex-shrink: 0;
+}
+
+.addedBadgeText {
+  font-size: 1.15rem !important;
+  margin: 0;
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.3rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--primary);
+  background-color: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.addBtn:hover:not(:disabled) {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.addBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.addBtnText {
+  font-size: 1.2rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 3rem 1.6rem;
+  border-radius: 0.9rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.emptyLink {
+  color: var(--primary);
+  text-decoration: none;
+  margin-top: 0.4rem;
+}
+
+.emptyLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}

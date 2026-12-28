@@ -1,0 +1,57 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.fallbackLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--primary);
+  text-decoration: none;
+  padding: 0.4rem 0.2rem;
+}
+
+.fallbackLink:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.fallbackLinkText {
+  font-size: 1.35rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.retryButton {
+  min-height: 4rem !important;
+  font-size: 1.35rem !important;
+}
+
+.skeletonHeader {
+  height: 14rem;
+  border-radius: 1.4rem;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.skeletonCard {
+  height: 28rem;
+  border-radius: 1.2rem;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+}

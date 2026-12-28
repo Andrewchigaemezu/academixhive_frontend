@@ -1,0 +1,110 @@
+:root {
+    /* ========================================
+     PRIMARY — BURNT AMBER
+  ======================================== */
+    --primary: #a94f16;
+    --primary-light: #c8753e;
+    --primary-lighter: #f5e5d9;
+    --primary-dark: #7d3a10;
+    --primary-darker: #59290b;
+    --primary-hover: #8f4313;
+    --primary-active: #6f330e;
+
+    /* ========================================
+     SECONDARY — HONEY GOLD
+  ======================================== */
+    --secondary: #d99a22;
+    --secondary-light: #e8b957;
+    --secondary-lighter: #faf0d9;
+    --secondary-dark: #b77c12;
+    --secondary-darker: #895b0c;
+    --secondary-hover: #c48919;
+    --secondary-active: #a96f10;
+
+    /* ========================================
+     TERTIARY — DEEP ESPRESSO
+  ======================================== */
+    --tertiary: #38291f;
+    --tertiary-light: #594538;
+    --tertiary-lighter: #e9e1db;
+    --tertiary-dark: #281c15;
+    --tertiary-darker: #1b120d;
+    --tertiary-hover: #493629;
+    --tertiary-active: #302219;
+
+    /* ========================================
+     SUPPORTING — MUTED TEAL
+  ======================================== */
+    --supporting: #47766d;
+    --supporting-light: #6b978e;
+    --supporting-lighter: #e2efec;
+    --supporting-dark: #365d55;
+    --supporting-hover: #3d695f;
+
+    /* ========================================
+     BACKGROUNDS & SURFACES
+  ======================================== */
+    --background: #f7f4ee;
+    --background-alt: #f1ede5;
+    --surface: #ffffff;
+    --surface-subtle: #f1ede5;
+    --surface-hover: #f5f0e8;
+
+    /* ========================================
+     TEXT COLORS
+  ======================================== */
+    --text: #29231f;
+    --text-secondary: #594f47;
+    --muted: #746b63;
+    --text-light: #a49a90;
+    --text-inverse: #ffffff;
+
+    /* ========================================
+     BORDER COLORS
+  ======================================== */
+    --border: #e7ded2;
+    --border-strong: #d4c6b6;
+    --border-focus: #a94f16;
+
+    /* ========================================
+     STATUS COLORS
+  ======================================== */
+    --success: #47766d;
+    --success-light: #e2efec;
+    --warning: #d99a22;
+    --warning-light: #faf0d9;
+    --error: #dc2626;
+    --error-light: #fee2e2;
+    --danger: #dc2626;
+    --danger-dark: #b91c1c;
+    --info: #0284c7;
+    --info-light: #e0f2fe;
+
+    /* ========================================
+     SHADOWS
+  ======================================== */
+
+  --shadow-sm: 0 1px 2px rgba(56, 41, 31, 0.05);
+  --shadow-md: 0 4px 8px rgba(56, 41, 31, 0.08);
+  --shadow-lg: 0 10px 25px rgba(56, 41, 31, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: "Merriweather", Georgia, serif;
+  width: 100%;
+  min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

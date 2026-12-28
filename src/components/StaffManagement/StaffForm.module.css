@@ -1,0 +1,100 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.label {
+  display: inline-block;
+  color: var(--tertiary);
+}
+
+.labelText {
+  font-size: 1.35rem !important;
+  line-height: 1.3;
+  color: inherit;
+  margin: 0;
+}
+
+.requiredMark {
+  margin-left: 0.35rem;
+  color: var(--danger);
+}
+
+.select {
+  width: 100%;
+  min-height: 4.4rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.select:disabled {
+  background-color: var(--background-alt);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.selectError {
+  border-color: var(--danger);
+}
+
+.hintText {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.errorText {
+  font-size: 1.2rem !important;
+  color: var(--danger);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 0.4rem;
+}
+
+.actionBtn {
+  min-height: 4.2rem;
+  padding: 0 2rem;
+}
+
+.btnText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

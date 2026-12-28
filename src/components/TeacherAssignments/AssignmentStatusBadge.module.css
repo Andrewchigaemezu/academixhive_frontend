@@ -1,0 +1,36 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badgeText {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
+
+.statusActive {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusInactive {
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.portfolioPrimary {
+  background-color: var(--secondary-lighter);
+  color: var(--secondary-darker);
+  border: 1px solid color-mix(in srgb, var(--secondary) 32%, transparent);
+}
+
+.portfolioStandard {
+  background-color: var(--background);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}

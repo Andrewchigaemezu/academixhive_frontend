@@ -1,0 +1,93 @@
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.contextStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 1.4rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.contextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contextLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contextValue {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.contextMeta {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.sectionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionTitle {
+  font-size: 1.75rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.sectionBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.deniedBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.backFallbackLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  text-decoration: none;
+}
+
+.backFallbackLink:hover {
+  background-color: var(--surface-hover);
+}
+
+.backFallbackText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}

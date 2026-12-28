@@ -1,0 +1,79 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionBlock:last-of-type {
+  padding-bottom: 0.4rem;
+  border-bottom: none;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sectionTitle {
+  font-size: 1.55rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.sectionSubtitle {
+  font-size: 1.25rem !important;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.verifyRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.verifyInputWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.sendCodeBtn {
+  flex-shrink: 0;
+  min-height: 4.5rem !important;
+  padding: 1rem 1.5rem !important;
+  font-size: 1.3rem !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+
+  .verifyRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sendCodeBtn {
+    width: 100%;
+  }
+}

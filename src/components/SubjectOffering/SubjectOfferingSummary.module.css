@@ -1,0 +1,70 @@
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.statLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.valueRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.statValue {
+  font-size: 2.4rem !important;
+  line-height: 1.2;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.metaValue {
+  font-size: 1.55rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  margin: 0.2rem 0 0;
+}
+
+.statHint {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: auto 0 0;
+}
+
+.dirtyPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--warning-light);
+  color: var(--secondary-dark);
+}
+
+.dirtyText {
+  font-size: 1.1rem !important;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+}

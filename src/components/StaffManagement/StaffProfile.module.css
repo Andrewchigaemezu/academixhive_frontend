@@ -1,0 +1,206 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.summaryGrid,
+.managementGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+
+.card,
+.noticeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.noticeCard {
+  background-color: var(--background);
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardTitle {
+  font-size: 1.7rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.badgeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.detailsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.4rem;
+  margin: 0;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detailLabel {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.detailValue {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.detailText {
+  font-size: 1.4rem !important;
+  color: var(--text-secondary);
+  word-break: break-word;
+  margin: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sectionHint {
+  font-size: 1.25rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.lifecycleCopy {
+  font-size: 1.35rem !important;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.lifecycleActionRow {
+  display: flex;
+  align-items: center;
+  padding-top: 0.4rem;
+}
+
+.lifecycleBtn {
+  min-height: 4.2rem;
+  padding: 0 2rem;
+}
+
+.deactivateBtn {
+  border-color: color-mix(in srgb, var(--danger) 36%, transparent);
+  color: var(--danger-dark);
+}
+
+.deactivateBtn:hover:not(:disabled) {
+  background-color: var(--error-light);
+  border-color: var(--danger);
+}
+
+.reactivateBtn {
+  background-color: var(--supporting);
+}
+
+.reactivateBtn:hover:not(:disabled) {
+  background-color: var(--supporting-hover);
+}
+
+.noticeTitle {
+  font-size: 1.5rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.noticeBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 1.6rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  text-decoration: none;
+}
+
+.secondaryLink:hover {
+  background-color: var(--surface-hover);
+}
+
+.secondaryLinkText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.retryBtn {
+  min-height: 4rem;
+  padding: 0 1.8rem;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+
+.skeletonCard {
+  height: 24rem;
+  border-radius: 1.3rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .summaryGrid,
+  .managementGrid,
+  .skeletonGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

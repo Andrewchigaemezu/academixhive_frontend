@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badgeText {
+  font-size: 1.15rem !important;
+  line-height: 1.2;
+  color: inherit;
+  margin: 0;
+}
+
+.statusActive {
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.statusInactive {
+  background-color: var(--error-light);
+  color: var(--danger-dark);
+}
+
+.rolePrincipal {
+  background-color: var(--tertiary-lighter);
+  color: var(--tertiary-dark);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 24%, transparent);
+}
+
+.roleIctAdmin {
+  background-color: var(--secondary-lighter);
+  color: var(--secondary-darker);
+  border: 1px solid color-mix(in srgb, var(--secondary) 32%, transparent);
+}
+
+.roleTeacher {
+  background-color: var(--primary-lighter);
+  color: var(--primary-darker);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+}
