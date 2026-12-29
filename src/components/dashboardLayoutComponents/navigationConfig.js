@@ -40,6 +40,13 @@ export const DASHBOARD_NAV_ITEMS = [
     allowedRoles: [ROLES.SUPER_ADMIN],
   },
   {
+    id: "access-codes",
+    label: "Access Codes",
+    to: "/dashboard/access-codes",
+    icon: "accessCodes",
+    allowedRoles: [ROLES.SUPER_ADMIN],
+  },
+  {
     id: "staff",
     label: "Staff Management",
     to: "/dashboard/staff",

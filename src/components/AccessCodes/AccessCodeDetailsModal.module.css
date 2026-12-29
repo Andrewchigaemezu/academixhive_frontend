@@ -1,0 +1,280 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  background-color: color-mix(in srgb, var(--tertiary-dark) 62%, transparent);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 68rem;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 2rem 2.4rem 1.6rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.title {
+  font-size: 1.85rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  word-break: break-word;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.3rem !important;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 2rem 2.4rem;
+  overflow-y: auto;
+}
+
+.skeletonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.skeletonCard {
+  height: 10rem;
+  border-radius: 1rem;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.retryBtn {
+  min-height: 3.9rem !important;
+  font-size: 1.3rem !important;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectionHeading {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.redemptionCount {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.3rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.infoItemWide {
+  grid-column: 1 / -1;
+}
+
+.infoItem dd {
+  margin: 0;
+}
+
+.infoLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.infoValue {
+  font-size: 1.35rem !important;
+  line-height: 1.4;
+  color: var(--tertiary);
+  word-break: break-word;
+  margin: 0;
+}
+
+.monoValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--tertiary);
+  word-break: break-all;
+}
+
+.emptyRedemptions {
+  padding: 2.2rem 1.8rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 1.3rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.redemptionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.redemptionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.redemptionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.schoolName {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.redeemedDate {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.redemptionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+}
+
+.redemptionMetaText {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem 2.4rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.closeBtn,
+.revokeBtn {
+  min-height: 4rem !important;
+  padding: 0.85rem 1.7rem !important;
+  font-size: 1.3rem !important;
+}
+
+.revokeBtn {
+  background-color: var(--danger) !important;
+  border-color: var(--danger) !important;
+  color: var(--text-inverse) !important;
+}
+
+.revokeBtn:hover:not(:disabled) {
+  background-color: var(--danger-dark) !important;
+  border-color: var(--danger-dark) !important;
+}
+
+@media (max-width: 600px) {
+  .header,
+  .body,
+  .footer {
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .closeBtn,
+  .revokeBtn {
+    width: 100%;
+  }
+}

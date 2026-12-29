@@ -1,0 +1,244 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  background-color: color-mix(in srgb, var(--tertiary-dark) 62%, transparent);
+  overflow-y: auto;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 56rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.oneTimePill {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--warning-light);
+  border: 1px solid color-mix(in srgb, var(--secondary) 40%, transparent);
+  color: var(--secondary-darker);
+}
+
+.oneTimePillText {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: inherit;
+  margin: 0;
+}
+
+.title {
+  font-size: 1.9rem !important;
+  line-height: 1.3;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.description {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.expirationBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.checkboxRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 1.7rem;
+  height: 1.7rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkboxLabel {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.expirationHint {
+  font-size: 1.2rem !important;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+}
+
+.secretBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+}
+
+.secretLabel {
+  cursor: pointer;
+}
+
+.secretLabelText {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.secretRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.secretInput {
+  flex: 1 1 24rem;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: 1rem 1.3rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--primary);
+  background-color: var(--surface);
+  color: var(--tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.secretInput:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.copyButton {
+  min-height: 4.5rem !important;
+  padding: 0.9rem 1.8rem !important;
+  font-size: 1.35rem !important;
+  flex-shrink: 0;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+}
+
+.metaItem dd {
+  margin: 0;
+}
+
+.metaLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.metaCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tertiary);
+}
+
+.metaValue {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 0.4rem;
+}
+
+.secondaryActionBtn,
+.primaryActionBtn {
+  min-height: 4.2rem !important;
+  padding: 0.9rem 1.8rem !important;
+  font-size: 1.35rem !important;
+}
+
+@media (max-width: 560px) {
+  .dialog {
+    padding: 1.8rem;
+  }
+
+  .metaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .secretRow {
+    flex-direction: column;
+  }
+
+  .copyButton,
+  .primaryActionBtn,
+  .secondaryActionBtn {
+    width: 100%;
+  }
+}

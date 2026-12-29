@@ -19,6 +19,9 @@ import AcademicSubjectsPage, {
 import AcademicTermsPage, {
   loader as academicTermsLoader,
 } from "./pages/AcademicTermsPage";
+import AccessCodesPage, {
+  loader as accessCodesLoader,
+} from "./pages/AccessCodesPage";
 import ChangePasswordPage, {
   loader as changePasswordLoader,
 } from "./pages/ChangePasswordPage";
@@ -185,6 +188,11 @@ const router = createBrowserRouter([
         path: "applications/:applicationId",
         element: <SchoolApplicationDetailsPage />,
         loader: schoolApplicationDetailsLoader,
+      },
+      {
+        path: "access-codes",
+        element: <AccessCodesPage />,
+        loader: accessCodesLoader,
       },
       {
         path: "students",
