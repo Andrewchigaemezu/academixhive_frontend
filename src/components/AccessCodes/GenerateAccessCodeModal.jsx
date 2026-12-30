@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { normalizeApiError } from "../../api/apiClient";
 import {
+  MAX_BULK_GENERATION_COUNT,
   formatAccessCodeDateTime,
   generateSchoolAccessCode,
+  generateSchoolAccessCodesBulk,
 } from "../../api/schoolAccessCodeApi";
 import { H4B } from "../../utilities/H4";
 import P12, { P12B } from "../../utilities/P12";
@@ -12,8 +14,14 @@ import FormError from "../shared/FormError";
 import Input from "../shared/Input";
 import styles from "./GenerateAccessCodeModal.module.css";
 
+const SINGLE_USE_RULE_NOTICE =
+  "Each access code can be used by only one school. When a school application is approved, the code is permanently assigned to that school and its issuing Super Admin.";
+
 function parseStrictPositiveInt(rawValue) {
-  const trimmed = typeof rawValue === "string" ? rawValue.trim() : String(rawValue ?? "").trim();
+  const trimmed =
+    typeof rawValue === "string"
+      ? rawValue.trim()
+      : String(rawValue ?? "").trim();
   if (!/^\d+$/.test(trimmed)) {
     return null;
   }
@@ -29,7 +37,7 @@ function GenerateAccessCodeModal({
   onClose,
   onGenerated,
 }) {
-  const [maxUsesInput, setMaxUsesInput] = useState("1");
+  const [countInput, setCountInput] = useState("1");
   const [enableExpiration, setEnableExpiration] = useState(false);
   const [expiresInDaysInput, setExpiresInDaysInput] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -39,8 +47,10 @@ function GenerateAccessCodeModal({
   // Short-lived in-memory state holding the one-time plaintext response.
   // Cleared automatically on modal close and component unmount.
   const [generatedResult, setGeneratedResult] = useState(null);
-  const [copyStatus, setCopyStatus] = useState("idle"); // idle | copied | unavailable
-  const codeInputRef = useRef(null);
+  const [copiedKey, setCopiedKey] = useState(""); // "" | "ALL" | String(item.id)
+  const [copyUnavailable, setCopyUnavailable] = useState(false);
+  const codeInputRefs = useRef(new Map());
+  const isSubmittingRef = useRef(false);
   const abortRef = useRef(null);
 
   const titleId = useId();
@@ -48,10 +58,12 @@ function GenerateAccessCodeModal({
   const checkboxId = useId();
 
   useEffect(() => {
+    const refsMap = codeInputRefs.current;
     return () => {
       if (abortRef.current) {
         abortRef.current.abort();
       }
+      refsMap.clear();
     };
   }, []);
 
@@ -61,9 +73,14 @@ function GenerateAccessCodeModal({
     }
 
     function handleKeyDown(event) {
-      if (event.key === "Escape" && !isSubmitting && typeof onClose === "function") {
+      if (
+        event.key === "Escape" &&
+        !isSubmitting &&
+        typeof onClose === "function"
+      ) {
         setGeneratedResult(null);
-        setCopyStatus("idle");
+        setCopiedKey("");
+        setCopyUnavailable(false);
         onClose();
       }
     }
@@ -83,7 +100,8 @@ function GenerateAccessCodeModal({
       return;
     }
     setGeneratedResult(null);
-    setCopyStatus("idle");
+    setCopiedKey("");
+    setCopyUnavailable(false);
     if (typeof onClose === "function") {
       onClose();
     }
@@ -91,14 +109,14 @@ function GenerateAccessCodeModal({
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (isSubmitting) {
+    if (isSubmitting || isSubmittingRef.current) {
       return;
     }
 
     const nextErrors = {};
-    const parsedMaxUses = parseStrictPositiveInt(maxUsesInput);
-    if (!parsedMaxUses) {
-      nextErrors.max_uses = "Maximum uses must be a positive whole number (1 or higher).";
+    const parsedCount = parseStrictPositiveInt(countInput);
+    if (!parsedCount || parsedCount > MAX_BULK_GENERATION_COUNT) {
+      nextErrors.count = `Number of codes must be a whole number between 1 and ${MAX_BULK_GENERATION_COUNT}.`;
     }
 
     let parsedExpiresInDays = null;
@@ -117,6 +135,7 @@ function GenerateAccessCodeModal({
 
     setFieldErrors({});
     setSubmitError("");
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
 
     if (abortRef.current) {
@@ -126,38 +145,58 @@ function GenerateAccessCodeModal({
     abortRef.current = controller;
 
     try {
-      const result = await generateSchoolAccessCode(
-        {
-          maxUses: parsedMaxUses,
-          expiresInDays: parsedExpiresInDays,
-        },
-        { signal: controller.signal }
-      );
+      let normalizedResult;
+      if (parsedCount === 1) {
+        const single = await generateSchoolAccessCode(
+          { expiresInDays: parsedExpiresInDays },
+          { signal: controller.signal }
+        );
+        normalizedResult = {
+          count: 1,
+          expires_at: single.expires_at,
+          security_notice: single.security_notice,
+          items: [single],
+        };
+      } else {
+        const bulk = await generateSchoolAccessCodesBulk(
+          {
+            count: parsedCount,
+            expiresInDays: parsedExpiresInDays,
+          },
+          { signal: controller.signal }
+        );
+        normalizedResult = {
+          count: bulk.count ?? (Array.isArray(bulk.items) ? bulk.items.length : parsedCount),
+          expires_at: bulk.expires_at ?? null,
+          security_notice: bulk.security_notice,
+          items: Array.isArray(bulk.items) ? bulk.items : [],
+        };
+      }
 
-      setGeneratedResult(result);
-      setCopyStatus("idle");
+      setGeneratedResult(normalizedResult);
+      setCopiedKey("");
+      setCopyUnavailable(false);
       if (typeof onGenerated === "function") {
-        onGenerated(result);
+        onGenerated(normalizedResult);
       }
     } catch (error) {
       const normalized = normalizeApiError(error);
       if (!normalized.isCanceled) {
         setSubmitError(
           normalized.message ||
-            "Unable to generate a school access code right now. Please try again."
+            "Unable to generate school access codes right now. Please try again."
         );
       }
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   }
 
-  async function handleCopyCode() {
-    const plaintext = generatedResult?.code;
-    if (!plaintext) {
+  async function copyPlaintext(text, key, fallbackInput = null) {
+    if (!text) {
       return;
     }
-
     try {
       if (
         typeof navigator === "undefined" ||
@@ -166,22 +205,43 @@ function GenerateAccessCodeModal({
       ) {
         throw new Error("Clipboard API unavailable");
       }
-      await navigator.clipboard.writeText(plaintext);
-      setCopyStatus("copied");
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setCopyUnavailable(false);
     } catch {
-      setCopyStatus("unavailable");
-      if (codeInputRef.current) {
-        codeInputRef.current.focus();
-        codeInputRef.current.select();
+      setCopiedKey("");
+      setCopyUnavailable(true);
+      if (fallbackInput) {
+        fallbackInput.focus();
+        fallbackInput.select();
       }
     }
   }
 
-  function handleSelectPlaintext() {
-    if (codeInputRef.current) {
-      codeInputRef.current.select();
+  function handleCopyAll() {
+    const items = generatedResult?.items || [];
+    const allCodes = items.map((item) => item.code).filter(Boolean).join("\n");
+    const firstItem = items[0];
+    const firstInput = firstItem ? codeInputRefs.current.get(firstItem.id) : null;
+    return copyPlaintext(allCodes, "ALL", firstInput);
+  }
+
+  function handleSelectInput(itemId) {
+    const inputEl = codeInputRefs.current.get(itemId);
+    if (inputEl) {
+      inputEl.select();
     }
   }
+
+  const generatedItems = Array.isArray(generatedResult?.items)
+    ? generatedResult.items
+    : [];
+  const isMultiple = generatedItems.length > 1;
+  const parsedPreviewCount = parseStrictPositiveInt(countInput);
+  const submitLabel =
+    parsedPreviewCount && parsedPreviewCount > 1
+      ? `Generate ${parsedPreviewCount} Access Codes`
+      : "Generate Access Code";
 
   return (
     <div
@@ -202,115 +262,136 @@ function GenerateAccessCodeModal({
               <div className={styles.headerCopy}>
                 <span className={styles.oneTimePill}>
                   <P12B className={styles.oneTimePillText}>
-                    One-Time Plaintext Reveal
+                    Single-Use Credentials
                   </P12B>
                 </span>
                 <H4B id={titleId} className={styles.title}>
-                  Access Code Generated
+                  {isMultiple
+                    ? `${generatedItems.length} Single-Use Access Codes Generated`
+                    : "Single-Use Access Code Generated"}
                 </H4B>
               </div>
+              {isMultiple && (
+                <Button
+                  type="button"
+                  variant={copiedKey === "ALL" ? "secondary" : "primary"}
+                  onClick={handleCopyAll}
+                  className={styles.copyAllButton}
+                >
+                  {copiedKey === "ALL" ? "Copied All Codes" : "Copy All Codes"}
+                </Button>
+              )}
             </div>
 
             <FormError
-              variant="warning"
-              title="Copy and save this code now"
+              variant="success"
+              title={
+                isMultiple
+                  ? "Access codes generated and saved"
+                  : "Access code generated and saved"
+              }
               message={
                 generatedResult.security_notice ||
-                "This plaintext access code is shown only once. AcademixHive stores only a cryptographic hash and cannot retrieve or display this code again after you close this dialog."
+                "These single-use access codes are stored under your Super Admin account and remain visible and copyable in the Access Codes table across all lifecycle statuses."
               }
             />
 
             <P14 id={descriptionId} className={styles.description}>
-              Share this code securely with authorized school founders or administrators so
-              they can complete school registration under your platform ownership.
+              {SINGLE_USE_RULE_NOTICE}
             </P14>
 
-            <div className={styles.secretBox}>
-              <label htmlFor="generated-plaintext-code" className={styles.secretLabel}>
-                <P12B className={styles.secretLabelText}>Generated Access Code</P12B>
-              </label>
+            {copiedKey && (
+              <FormError
+                variant="success"
+                message={
+                  copiedKey === "ALL"
+                    ? `${generatedItems.length} access codes copied to clipboard. Store or transmit them securely before closing.`
+                    : "Access code copied to clipboard. Store or transmit it securely before closing."
+                }
+              />
+            )}
 
-              <div className={styles.secretRow}>
-                <input
-                  ref={codeInputRef}
-                  id="generated-plaintext-code"
-                  type="text"
-                  readOnly
-                  value={generatedResult.code || ""}
-                  onClick={handleSelectPlaintext}
-                  onFocus={handleSelectPlaintext}
-                  className={styles.secretInput}
-                  aria-label="Generated plaintext access code"
-                />
-                <Button
-                  type="button"
-                  variant={copyStatus === "copied" ? "secondary" : "primary"}
-                  onClick={handleCopyCode}
-                  className={styles.copyButton}
-                >
-                  {copyStatus === "copied" ? "Copied" : "Copy Code"}
-                </Button>
-              </div>
+            {copyUnavailable && (
+              <FormError
+                variant="warning"
+                message="Automatic clipboard access is unavailable in this browser context. Select the code(s) below and copy manually (Ctrl+C / Cmd+C)."
+              />
+            )}
 
-              {copyStatus === "copied" && (
-                <FormError
-                  variant="success"
-                  message="Access code copied to clipboard. Store or transmit it securely before closing."
-                />
-              )}
+            <div className={styles.codesList} aria-label="Generated access codes">
+              {generatedItems.map((item, index) => {
+                const inputId = `generated-plaintext-code-${item.id ?? index}`;
+                const itemKey = String(item.id ?? index);
+                const isCopied = copiedKey === itemKey;
 
-              {copyStatus === "unavailable" && (
-                <FormError
-                  variant="warning"
-                  message="Automatic clipboard access is unavailable in this browser context. Select the full code above and copy it manually (Ctrl+C / Cmd+C)."
-                />
-              )}
+                return (
+                  <div key={itemKey} className={styles.secretBox}>
+                    <div className={styles.secretHeader}>
+                      <label htmlFor={inputId} className={styles.secretLabel}>
+                        <P12B className={styles.secretLabelText}>
+                          {isMultiple
+                            ? `Code #${index + 1}`
+                            : "Generated Access Code"}
+                        </P12B>
+                      </label>
+                      <span className={styles.singleUseTag}>
+                        <P12B className={styles.singleUseTagText}>
+                          1 school application · {item.status}
+                        </P12B>
+                      </span>
+                    </div>
+
+                    <div className={styles.secretRow}>
+                      <input
+                        ref={(node) => {
+                          if (node) {
+                            codeInputRefs.current.set(item.id, node);
+                          } else {
+                            codeInputRefs.current.delete(item.id);
+                          }
+                        }}
+                        id={inputId}
+                        type="text"
+                        readOnly
+                        value={item.code || ""}
+                        onClick={() => handleSelectInput(item.id)}
+                        onFocus={() => handleSelectInput(item.id)}
+                        className={styles.secretInput}
+                        aria-label={`Generated plaintext access code ${index + 1}`}
+                      />
+                      <Button
+                        type="button"
+                        variant={isCopied ? "secondary" : "primary"}
+                        onClick={() =>
+                          copyPlaintext(
+                            item.code,
+                            itemKey,
+                            codeInputRefs.current.get(item.id)
+                          )
+                        }
+                        className={styles.copyButton}
+                      >
+                        {isCopied ? "Copied" : "Copy Code"}
+                      </Button>
+                    </div>
+
+                    <div className={styles.itemMetaRow}>
+                      <P12 className={styles.itemMetaText}>
+                        Expiration:{" "}
+                        <strong>
+                          {item.expires_at
+                            ? formatAccessCodeDateTime(item.expires_at)
+                            : "No expiration"}
+                        </strong>
+                      </P12>
+                      <P12 className={styles.itemMetaText}>
+                        Scope: <strong>Single-use (Your Super Admin account)</strong>
+                      </P12>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-
-            <dl className={styles.metaGrid}>
-              <div className={styles.metaItem}>
-                <dt>
-                  <P12 className={styles.metaLabel}>Code Prefix (Tracked)</P12>
-                </dt>
-                <dd>
-                  <code className={styles.metaCode}>
-                    {generatedResult.code_prefix}
-                  </code>
-                </dd>
-              </div>
-              <div className={styles.metaItem}>
-                <dt>
-                  <P12 className={styles.metaLabel}>Maximum Uses</P12>
-                </dt>
-                <dd>
-                  <P14B className={styles.metaValue}>
-                    {generatedResult.max_uses}
-                  </P14B>
-                </dd>
-              </div>
-              <div className={styles.metaItem}>
-                <dt>
-                  <P12 className={styles.metaLabel}>Expiration</P12>
-                </dt>
-                <dd>
-                  <P14B className={styles.metaValue}>
-                    {generatedResult.expires_at
-                      ? formatAccessCodeDateTime(generatedResult.expires_at)
-                      : "No expiration"}
-                  </P14B>
-                </dd>
-              </div>
-              <div className={styles.metaItem}>
-                <dt>
-                  <P12 className={styles.metaLabel}>Status</P12>
-                </dt>
-                <dd>
-                  <P14B className={styles.metaValue}>
-                    {generatedResult.status}
-                  </P14B>
-                </dd>
-              </div>
-            </dl>
 
             <div className={styles.actions}>
               <Button
@@ -319,7 +400,7 @@ function GenerateAccessCodeModal({
                 onClick={handleRequestClose}
                 className={styles.primaryActionBtn}
               >
-                I Have Saved This Code — Close
+                Done
               </Button>
             </div>
           </>
@@ -327,40 +408,48 @@ function GenerateAccessCodeModal({
           <>
             <div className={styles.header}>
               <div className={styles.headerCopy}>
+                <span className={styles.oneTimePill}>
+                  <P12B className={styles.oneTimePillText}>Single-Use Codes</P12B>
+                </span>
                 <H4B id={titleId} className={styles.title}>
-                  Generate School Access Code
+                  Generate School Access Codes
                 </H4B>
                 <P14 id={descriptionId} className={styles.description}>
-                  Configure redemption limits and optional expiration. Any school
-                  registering with this code will be permanently assigned to your Super
-                  Admin account.
+                  Create one or more independent single-use registration codes with
+                  optional expiration.
                 </P14>
               </div>
+            </div>
+
+            <div className={styles.policyNotice}>
+              <P12B className={styles.policyTitle}>Single-Use &amp; Ownership Rule</P12B>
+              <P14 className={styles.policyText}>{SINGLE_USE_RULE_NOTICE}</P14>
             </div>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <FormError
                 variant="error"
-                title="Unable to generate access code"
+                title="Unable to generate access codes"
                 message={submitError}
               />
 
               <Input
-                label="Maximum Uses"
+                label="Number of Codes to Generate"
                 type="number"
                 min={1}
+                max={MAX_BULK_GENERATION_COUNT}
                 step={1}
                 required
                 disabled={isSubmitting}
-                value={maxUsesInput}
+                value={countInput}
                 onChange={(event) => {
-                  setMaxUsesInput(event.target.value);
-                  if (fieldErrors.max_uses) {
-                    setFieldErrors((prev) => ({ ...prev, max_uses: "" }));
+                  setCountInput(event.target.value);
+                  if (fieldErrors.count) {
+                    setFieldErrors((prev) => ({ ...prev, count: "" }));
                   }
                 }}
-                error={fieldErrors.max_uses}
-                hint="How many schools can redeem this code before it becomes EXHAUSTED. Backend default is 1 (single school)."
+                error={fieldErrors.count}
+                hint={`Generate 1 to ${MAX_BULK_GENERATION_COUNT} distinct single-use access codes in one operation.`}
               />
 
               <div className={styles.expirationBlock}>
@@ -375,7 +464,10 @@ function GenerateAccessCodeModal({
                       setEnableExpiration(checked);
                       if (!checked) {
                         setExpiresInDaysInput("");
-                        setFieldErrors((prev) => ({ ...prev, expires_in_days: "" }));
+                        setFieldErrors((prev) => ({
+                          ...prev,
+                          expires_in_days: "",
+                        }));
                       }
                     }}
                     className={styles.checkbox}
@@ -386,8 +478,8 @@ function GenerateAccessCodeModal({
                 </label>
 
                 <P12 className={styles.expirationHint}>
-                  Leave unchecked if the code should remain valid until exhausted or
-                  revoked.
+                  Leave unchecked if the generated code(s) should remain active until
+                  redeemed by a school or revoked.
                 </P12>
 
                 {enableExpiration && (
@@ -429,10 +521,10 @@ function GenerateAccessCodeModal({
                   type="submit"
                   variant="primary"
                   isLoading={isSubmitting}
-                  loadingText="Generating Code..."
+                  loadingText="Generating..."
                   className={styles.primaryActionBtn}
                 >
-                  Generate Access Code
+                  {submitLabel}
                 </Button>
               </div>
             </form>

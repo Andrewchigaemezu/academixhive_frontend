@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { H2B } from "../../utilities/H2";
 import P12, { P12B } from "../../utilities/P12";
-import P14, { P14B } from "../../utilities/P14";
+import P14 from "../../utilities/P14";
 import Button from "../shared/Button";
 import FormError from "../shared/FormError";
 import AccessCodeDetailsModal from "./AccessCodeDetailsModal";
@@ -23,7 +22,7 @@ function matchesAccessCodeSearch(code, query) {
   const fields = [
     code?.id !== undefined && code?.id !== null ? String(code.id) : "",
     code?.id !== undefined && code?.id !== null ? `id ${code.id}` : "",
-    code?.code_prefix,
+    code?.code,
     code?.status,
     code?.created_at,
     code?.expires_at || "no expiration",
@@ -90,13 +89,13 @@ function AccessCodes({
   }
 
   function handleRevoked(result) {
-    const targetPrefix = result?.code_prefix || revokeTarget?.code_prefix || "";
+    const targetLabel = revokeTarget?.code || "";
     setRevokeTarget(null);
     setDetailsRefreshKey((prev) => prev + 1);
     setFeedback({
       variant: "success",
-      title: targetPrefix
-        ? `Access code ${targetPrefix} revoked`
+      title: targetLabel
+        ? `Access code ${targetLabel} revoked`
         : "Access code revoked",
       message:
         result?.message ||
@@ -142,22 +141,6 @@ function AccessCodes({
       </header>
 
       <AccessCodesSummaryGrid summary={summary} isLoading={isLoading} />
-
-      <section className={styles.contextCard} aria-label="School registration integration">
-        <div className={styles.contextCopy}>
-          <P14B className={styles.contextTitle}>How Schools Redeem Access Codes</P14B>
-          <P12 className={styles.contextBody}>
-            Prospective schools enter a valid access code on the public school
-            registration form (<code>/apply</code>) or submit it via{" "}
-            <code>POST /api/school-registrations/register</code>. Valid codes bypass
-            pending manual approval, immediately provision the School and Principal
-            account, and assign permanent ownership to your Super Admin account.
-          </P12>
-        </div>
-        <Link to="/apply" className={styles.contextLink}>
-          <P12B className={styles.contextLinkText}>Open School Registration Page →</P12B>
-        </Link>
-      </section>
 
       {feedback?.message && (
         <FormError

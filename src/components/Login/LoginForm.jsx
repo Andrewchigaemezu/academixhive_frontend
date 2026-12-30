@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -10,11 +10,34 @@ import Input from "../shared/Input";
 import PasswordInput from "../shared/PasswordInput";
 import styles from "./Login.module.css";
 
+function extractRouteFeedback(locationState) {
+  const feedback =
+    locationState &&
+    typeof locationState === "object" &&
+    locationState.feedback &&
+    typeof locationState.feedback === "object"
+      ? locationState.feedback
+      : null;
+
+  if (!feedback || typeof feedback.message !== "string" || !feedback.message) {
+    return null;
+  }
+
+  return {
+    type: feedback.type === "warning" || feedback.type === "error" ? feedback.type : "success",
+    title: typeof feedback.title === "string" ? feedback.title : undefined,
+    message: feedback.message,
+  };
+}
+
 function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
   const { loginLoading, error, schoolDeactivated } = useSelector(selectAuth);
+  const [routeFeedback, setRouteFeedback] = useState(() =>
+    extractRouteFeedback(location.state)
+  );
 
   const {
     register,
@@ -29,6 +52,20 @@ function LoginForm() {
   });
 
   useEffect(() => {
+    const incomingFeedback = extractRouteFeedback(location.state);
+    if (!incomingFeedback) {
+      return;
+    }
+
+    const restState = { ...location.state };
+    delete restState.feedback;
+    navigate(`${location.pathname}${location.search}`, {
+      replace: true,
+      state: Object.keys(restState).length > 0 ? restState : null,
+    });
+  }, [location.pathname, location.search, location.state, navigate]);
+
+  useEffect(() => {
     return () => {
       dispatch(clearAuthError());
     };
@@ -36,6 +73,7 @@ function LoginForm() {
 
   async function onSubmit(values) {
     dispatch(clearAuthError());
+    setRouteFeedback(null);
 
     try {
       const result = await dispatch(
@@ -71,6 +109,14 @@ function LoginForm() {
         title={schoolDeactivated ? "School Access Suspended" : undefined}
         message={error?.message}
       />
+
+      {!error?.message && routeFeedback?.message && (
+        <FormError
+          variant={routeFeedback.type}
+          title={routeFeedback.title}
+          message={routeFeedback.message}
+        />
+      )}
 
       <Input
         label="Email Address"

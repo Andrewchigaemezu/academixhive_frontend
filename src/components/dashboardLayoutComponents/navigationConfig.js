@@ -47,6 +47,14 @@ export const DASHBOARD_NAV_ITEMS = [
     allowedRoles: [ROLES.SUPER_ADMIN],
   },
   {
+    id: "scratch-cards",
+    label: "Scratch Cards",
+    to: "/dashboard/scratch-cards",
+    icon: "scratchCards",
+    allowedRoles: [ROLES.SUPER_ADMIN],
+    requiredPermissions: ["print_scratch_cards"],
+  },
+  {
     id: "staff",
     label: "Staff Management",
     to: "/dashboard/staff",

@@ -1,0 +1,185 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: color-mix(in srgb, var(--tertiary-darker) 56%, transparent);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 72rem;
+  max-height: 90vh;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 2rem 2.4rem 1.6rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.eyebrow {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.title {
+  font-size: 2rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.3rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2rem 2.4rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.sectionHeading {
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem 1.8rem;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.infoLabel {
+  font-size: 1.15rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.infoValue {
+  font-size: 1.35rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.infoValueMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.3rem !important;
+  font-weight: 700;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.skeletonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.skeletonCard {
+  height: 12rem;
+  border-radius: 1rem;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 2.4rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.footerLeftActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.compactBtn {
+  width: auto !important;
+  min-height: 4rem !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 1.3rem !important;
+}
+
+.dangerOutlineBtn {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent) !important;
+  color: var(--danger-dark) !important;
+}
+
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 1rem;
+  }
+
+  .header,
+  .body,
+  .footer {
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { clearAuthError, selectAuth } from "../../features/auth/authSlice";
 import { forgotPassword } from "../../features/auth/authThunks";
 import Button from "../shared/Button";
@@ -9,11 +9,14 @@ import FormError from "../shared/FormError";
 import Input from "../shared/Input";
 import styles from "./ForgotPassword.module.css";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const GENERIC_RECOVERY_MESSAGE =
+  "If an eligible account exists for this email address, a password-reset code has been sent.";
+
 function ForgotPasswordForm() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { forgotPasswordLoading, error } = useSelector(selectAuth);
-  const [successMessage, setSuccessMessage] = useState("");
-  const [submittedEmail, setSubmittedEmail] = useState("");
 
   const {
     register,
@@ -32,18 +35,22 @@ function ForgotPasswordForm() {
   }, [dispatch]);
 
   async function onSubmit(values) {
+    if (forgotPasswordLoading) {
+      return;
+    }
+
     dispatch(clearAuthError());
-    setSuccessMessage("");
 
     const normalizedEmail = values.email.trim();
 
     try {
-      const data = await dispatch(forgotPassword({ email: normalizedEmail }));
-      setSubmittedEmail(normalizedEmail);
-      setSuccessMessage(
-        data?.message ||
-          "If an account is associated with this email, a recovery code has been sent."
-      );
+      await dispatch(forgotPassword({ email: normalizedEmail }));
+      navigate("/reset-password", {
+        state: {
+          email: normalizedEmail,
+          noticeMessage: GENERIC_RECOVERY_MESSAGE,
+        },
+      });
     } catch {
       // Normalized error state is displayed via FormError.
     }
@@ -52,12 +59,6 @@ function ForgotPasswordForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
       <FormError message={error?.message} />
-
-      <FormError
-        variant="success"
-        title="Recovery Request Submitted"
-        message={successMessage}
-      />
 
       <Input
         label="Registered Email Address"
@@ -69,10 +70,15 @@ function ForgotPasswordForm() {
         disabled={forgotPasswordLoading}
         error={errors.email?.message}
         {...register("email", {
-          required: "Email address is required.",
-          pattern: {
-            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Enter a valid email address.",
+          validate: (value) => {
+            const trimmed = value.trim();
+            if (!trimmed) {
+              return "Email address is required.";
+            }
+            if (!EMAIL_PATTERN.test(trimmed)) {
+              return "Enter a valid email address.";
+            }
+            return true;
           },
         })}
       />
@@ -86,17 +92,6 @@ function ForgotPasswordForm() {
       >
         Send Recovery Code
       </Button>
-
-      {successMessage && (
-        <div className={styles.nextAction}>
-          <Link
-            to={`/reset-password?email=${encodeURIComponent(submittedEmail)}`}
-            className={styles.nextActionLink}
-          >
-            Have your verification code? Reset password
-          </Link>
-        </div>
-      )}
     </form>
   );
 }

@@ -144,9 +144,14 @@
   color: var(--supporting-dark);
 }
 
-.statusExhausted {
+.statusReserved {
   background-color: var(--warning-light);
   color: var(--secondary-darker);
+}
+
+.statusRedeemed {
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
 }
 
 .statusRevoked {

@@ -87,7 +87,8 @@ export async function loader({ request }) {
       mainResult,
       totalAllResult,
       activeResult,
-      exhaustedResult,
+      reservedResult,
+      redeemedResult,
       revokedResult,
       expiredResult,
     ] = await Promise.allSettled([
@@ -111,7 +112,13 @@ export async function loader({ request }) {
         signal: request.signal,
       }),
       listSchoolAccessCodes({
-        status: ACCESS_CODE_STATUSES.EXHAUSTED,
+        status: ACCESS_CODE_STATUSES.RESERVED,
+        page: 1,
+        perPage: 1,
+        signal: request.signal,
+      }),
+      listSchoolAccessCodes({
+        status: ACCESS_CODE_STATUSES.REDEEMED,
         page: 1,
         perPage: 1,
         signal: request.signal,
@@ -160,7 +167,8 @@ export async function loader({ request }) {
           ? data.total
           : null,
       active: readSettledTotal(activeResult),
-      exhausted: readSettledTotal(exhaustedResult),
+      reserved: readSettledTotal(reservedResult),
+      redeemed: readSettledTotal(redeemedResult),
       revoked: readSettledTotal(revokedResult),
       expired: readSettledTotal(expiredResult),
     };

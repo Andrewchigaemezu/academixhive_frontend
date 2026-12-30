@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { clearAuthError, selectAuth } from "../../features/auth/authSlice";
 import { resetPassword } from "../../features/auth/authThunks";
 import Button from "../shared/Button";
@@ -10,34 +10,39 @@ import Input from "../shared/Input";
 import PasswordInput from "../shared/PasswordInput";
 import styles from "./ResetPassword.module.css";
 
-function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RESET_SUCCESS_FEEDBACK = {
+  type: "success",
+  title: "Password Reset Complete",
+  message:
+    "Your password has been reset successfully. You can now log in with your new password.",
+};
+
+function ResetPasswordForm({ initialEmail = "", noticeMessage = "" }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { resetPasswordLoading, error } = useSelector(selectAuth);
-  const [successMessage, setSuccessMessage] = useState("");
 
   const {
     register,
     handleSubmit,
     resetField,
     setValue,
-    formState: { errors },
+    formState: { errors, dirtyFields, isSubmitting },
   } = useForm({
     defaultValues: {
       email: initialEmail,
-      code: initialCode,
+      code: "",
       new_password: "",
       confirm_password: "",
     },
   });
 
   useEffect(() => {
-    if (initialEmail) {
+    if (initialEmail && !dirtyFields.email) {
       setValue("email", initialEmail);
     }
-    if (initialCode) {
-      setValue("code", initialCode);
-    }
-  }, [initialEmail, initialCode, setValue]);
+  }, [initialEmail, dirtyFields.email, setValue]);
 
   useEffect(() => {
     return () => {
@@ -45,12 +50,17 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
     };
   }, [dispatch]);
 
+  const isBusy = resetPasswordLoading || isSubmitting;
+
   async function onSubmit(values) {
+    if (resetPasswordLoading) {
+      return;
+    }
+
     dispatch(clearAuthError());
-    setSuccessMessage("");
 
     try {
-      const data = await dispatch(
+      await dispatch(
         resetPassword({
           email: values.email.trim(),
           code: values.code.trim(),
@@ -59,7 +69,12 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
       );
       resetField("new_password");
       resetField("confirm_password");
-      setSuccessMessage(data?.message || "Password reset successfully.");
+      navigate("/login", {
+        replace: true,
+        state: {
+          feedback: RESET_SUCCESS_FEEDBACK,
+        },
+      });
     } catch {
       resetField("new_password");
       resetField("confirm_password");
@@ -70,11 +85,13 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)} noValidate>
       <FormError message={error?.message} />
 
-      <FormError
-        variant="success"
-        title="Password Reset Complete"
-        message={successMessage}
-      />
+      {!error?.message && noticeMessage && (
+        <FormError
+          variant="success"
+          title="Check Your Email"
+          message={noticeMessage}
+        />
+      )}
 
       <Input
         label="Email Address"
@@ -82,13 +99,18 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
         autoComplete="email"
         placeholder="name@school.edu"
         required
-        disabled={resetPasswordLoading || Boolean(successMessage)}
+        disabled={isBusy}
         error={errors.email?.message}
         {...register("email", {
-          required: "Email address is required.",
-          pattern: {
-            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Enter a valid email address.",
+          validate: (value) => {
+            const trimmed = value.trim();
+            if (!trimmed) {
+              return "Email address is required.";
+            }
+            if (!EMAIL_PATTERN.test(trimmed)) {
+              return "Enter a valid email address.";
+            }
+            return true;
           },
         })}
       />
@@ -98,15 +120,21 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
         type="text"
         inputMode="numeric"
         autoComplete="one-time-code"
-        placeholder="Enter the 6-digit code from your email"
-        hint="Codes expire after 15 minutes and allow up to 5 attempts."
+        placeholder="Enter the verification code sent to your email"
+        hint="Enter the recovery code sent to your email address (expires after 15 minutes)."
         required
-        disabled={resetPasswordLoading || Boolean(successMessage)}
+        disabled={isBusy}
         error={errors.code?.message}
         {...register("code", {
-          required: "Verification code is required.",
-          validate: (value) =>
-            value.trim().length > 0 || "Verification code is required.",
+          validate: (value) => {
+            if (!value.trim()) {
+              return "Verification code is required.";
+            }
+            if (/[\r\n]/.test(value)) {
+              return "Verification code must not contain line breaks.";
+            }
+            return true;
+          },
         })}
       />
 
@@ -115,7 +143,7 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
         autoComplete="new-password"
         placeholder="Minimum 6 characters"
         required
-        disabled={resetPasswordLoading || Boolean(successMessage)}
+        disabled={isBusy}
         error={errors.new_password?.message}
         {...register("new_password", {
           required: "New password is required.",
@@ -131,7 +159,7 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
         autoComplete="new-password"
         placeholder="Re-enter your new password"
         required
-        disabled={resetPasswordLoading || Boolean(successMessage)}
+        disabled={isBusy}
         error={errors.confirm_password?.message}
         {...register("confirm_password", {
           required: "Please confirm your new password.",
@@ -140,21 +168,15 @@ function ResetPasswordForm({ initialEmail = "", initialCode = "" }) {
         })}
       />
 
-      {successMessage ? (
-        <Link to="/login" className={styles.primaryActionLink}>
-          Continue to Sign In
-        </Link>
-      ) : (
-        <Button
-          type="submit"
-          variant="primary"
-          fullWidth
-          isLoading={resetPasswordLoading}
-          loadingText="Resetting password..."
-        >
-          Reset Password
-        </Button>
-      )}
+      <Button
+        type="submit"
+        variant="primary"
+        fullWidth
+        isLoading={isBusy}
+        loadingText="Resetting password..."
+      >
+        Reset Password
+      </Button>
     </form>
   );
 }

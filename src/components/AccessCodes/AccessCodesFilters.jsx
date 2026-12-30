@@ -5,7 +5,8 @@ import styles from "./AccessCodesFilters.module.css";
 const STATUS_OPTIONS = [
   { key: "", label: "All" },
   { key: "ACTIVE", label: "Active" },
-  { key: "EXHAUSTED", label: "Exhausted" },
+  { key: "RESERVED", label: "Reserved" },
+  { key: "REDEEMED", label: "Redeemed" },
   { key: "REVOKED", label: "Revoked" },
   { key: "EXPIRED", label: "Expired" },
 ];
@@ -28,7 +29,7 @@ function AccessCodesFilters({
     >
       <div className={styles.searchGroup}>
         <label htmlFor="access-codes-search" className={styles.srOnly}>
-          Filter loaded access codes on this page by prefix, code ID, or status
+          Filter loaded access codes on this page by access code or status
         </label>
         <div className={styles.searchInputWrap}>
           <svg
@@ -49,7 +50,7 @@ function AccessCodesFilters({
             type="search"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Filter codes loaded on this page by prefix (ACADEMIXHIVE-...), code ID, or status..."
+            placeholder="Filter codes loaded on this page by access code (ACADEMIXHIVE-...) or status..."
             className={styles.searchInput}
           />
           {searchQuery && (

@@ -41,6 +41,14 @@ function NavIcon({ name, className }) {
           <path d="m15.5 7.5 3 3L22 7l-3-3" />
         </svg>
       );
+    case "scratchCards":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="6" y1="10" x2="18" y2="10" />
+          <line x1="6" y1="14" x2="12" y2="14" />
+        </svg>
+      );
     case "students":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

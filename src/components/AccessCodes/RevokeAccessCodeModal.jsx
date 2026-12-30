@@ -125,9 +125,9 @@ function RevokeAccessCodeModal({
 
         <div className={styles.targetBox}>
           <div className={styles.targetRow}>
-            <P12 className={styles.targetLabel}>Code Prefix / ID</P12>
+            <P12 className={styles.targetLabel}>Access Code</P12>
             <P14B className={styles.targetValue}>
-              {code.code_prefix} (ID {code.id})
+              {code.code || "Legacy Code (Hash-Only)"}
             </P14B>
           </div>
           <div className={styles.targetRow}>

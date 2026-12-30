@@ -1,3 +1,4 @@
+import { useState } from "react";
 import P12, { P12B } from "../../utilities/P12";
 import P14, { P14B } from "../../utilities/P14";
 import Button from "../shared/Button";
@@ -5,7 +6,6 @@ import {
   canRevokeCode,
   formatAccessCodeDateTime,
   formatIssuerLabel,
-  getRemainingUses,
 } from "../../api/schoolAccessCodeApi";
 import styles from "./AccessCodesTable.module.css";
 
@@ -13,8 +13,10 @@ function getStatusBadgeClass(status, styleMap) {
   switch (status) {
     case "ACTIVE":
       return styleMap.statusActive;
-    case "EXHAUSTED":
-      return styleMap.statusExhausted;
+    case "RESERVED":
+      return styleMap.statusReserved;
+    case "REDEEMED":
+      return styleMap.statusRedeemed;
     case "REVOKED":
       return styleMap.statusRevoked;
     case "EXPIRED":
@@ -36,6 +38,26 @@ function AccessCodesTable({
   onViewDetails,
   onRequestRevoke,
 }) {
+  const [copiedCodeId, setCopiedCodeId] = useState(null);
+
+  async function handleCopyRowCode(codeValue, id) {
+    if (!codeValue) {
+      return;
+    }
+    try {
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+      ) {
+        await navigator.clipboard.writeText(codeValue);
+        setCopiedCodeId(id);
+      }
+    } catch {
+      // Fall back quietly; user can still select text or open details modal to copy manually
+    }
+  }
+
   if (isLoading && codes.length === 0) {
     return (
       <section className={styles.card} aria-label="Loading access codes">
@@ -119,7 +141,7 @@ function AccessCodesTable({
           <thead>
             <tr>
               <th scope="col">
-                <P12B className={styles.thLabel}>Code Prefix</P12B>
+                <P12B className={styles.thLabel}>Access Code</P12B>
               </th>
               <th scope="col">
                 <P12B className={styles.thLabel}>Created</P12B>
@@ -128,13 +150,10 @@ function AccessCodesTable({
                 <P12B className={styles.thLabel}>Expires</P12B>
               </th>
               <th scope="col">
-                <P12B className={styles.thLabel}>Max Uses</P12B>
+                <P12B className={styles.thLabel}>Usage Policy</P12B>
               </th>
               <th scope="col">
-                <P12B className={styles.thLabel}>Redeemed</P12B>
-              </th>
-              <th scope="col">
-                <P12B className={styles.thLabel}>Remaining</P12B>
+                <P12B className={styles.thLabel}>Reserved / Redeemed</P12B>
               </th>
               <th scope="col">
                 <P12B className={styles.thLabel}>Status</P12B>
@@ -149,23 +168,44 @@ function AccessCodesTable({
           </thead>
           <tbody>
             {codes.map((code) => {
-              const remaining = getRemainingUses(code);
               const eligibleForRevoke = canRevokeCode(code, currentUser);
               const pastExpirationNotice =
                 code.is_expired === true && code.status === "ACTIVE";
+              const lifecycleDateLabel = code.redeemed_at
+                ? `Redeemed ${formatAccessCodeDateTime(code.redeemed_at)}`
+                : code.reserved_at
+                  ? `Reserved ${formatAccessCodeDateTime(code.reserved_at)}`
+                  : "Not reserved";
+
+              const isRowCopied = copiedCodeId === code.id;
 
               return (
                 <tr key={code.id} className={styles.row}>
                   <td>
-                    <button
-                      type="button"
-                      onClick={() => onViewDetails(code)}
-                      className={styles.prefixButton}
-                      title="Inspect code details and redemption history"
-                    >
-                      <code className={styles.prefixCode}>{code.code_prefix}</code>
-                      <P12 className={styles.codeIdText}>ID {code.id}</P12>
-                    </button>
+                    <div className={styles.rowActions}>
+                      <button
+                        type="button"
+                        onClick={() => onViewDetails(code)}
+                        className={styles.prefixButton}
+                        title="Inspect code details and lifecycle status"
+                      >
+                        <code className={styles.prefixCode}>
+                          {code.code || "Legacy code · Hash-only"}
+                        </code>
+                      </button>
+                      {code.code && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopyRowCode(code.code, code.id)}
+                          className={styles.detailsBtn}
+                          aria-label={`Copy access code ${code.code}`}
+                        >
+                          <P12B className={styles.btnText}>
+                            {isRowCopied ? "Copied" : "Copy"}
+                          </P12B>
+                        </button>
+                      )}
+                    </div>
                   </td>
                   <td>
                     <P14 className={styles.cellText}>
@@ -185,15 +225,10 @@ function AccessCodesTable({
                     </div>
                   </td>
                   <td>
-                    <P14B className={styles.numericCell}>{code.max_uses}</P14B>
+                    <P14B className={styles.numericCell}>1 School</P14B>
                   </td>
                   <td>
-                    <P14 className={styles.numericCell}>{code.times_redeemed}</P14>
-                  </td>
-                  <td>
-                    <P14B className={styles.numericCell}>
-                      {remaining !== null ? remaining : "—"}
-                    </P14B>
+                    <P14 className={styles.cellText}>{lifecycleDateLabel}</P14>
                   </td>
                   <td>
                     <span

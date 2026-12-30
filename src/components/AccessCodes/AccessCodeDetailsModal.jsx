@@ -4,7 +4,6 @@ import {
   canRevokeCode,
   formatAccessCodeDateTime,
   formatIssuerLabel,
-  getRemainingUses,
   getSchoolAccessCodeById,
 } from "../../api/schoolAccessCodeApi";
 import { H4B } from "../../utilities/H4";
@@ -30,6 +29,8 @@ function AccessCodeDetailsModal({
     data: null,
     error: "",
   });
+  const [copiedRequestKey, setCopiedRequestKey] = useState("");
+  const isCopied = Boolean(requestKey) && copiedRequestKey === requestKey;
 
   const titleId = useId();
   const descriptionId = useId();
@@ -85,6 +86,24 @@ function AccessCodeDetailsModal({
     };
   }, [isOpen, onClose]);
 
+  async function handleCopyCode(value) {
+    if (!value) {
+      return;
+    }
+    try {
+      if (
+        typeof navigator !== "undefined" &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === "function"
+      ) {
+        await navigator.clipboard.writeText(value);
+        setCopiedRequestKey(requestKey);
+      }
+    } catch {
+      // Clipboard API unavailable; code remains selectable on screen
+    }
+  }
+
   if (!isOpen || !codeId) {
     return null;
   }
@@ -93,8 +112,8 @@ function AccessCodeDetailsModal({
   const errorMessage = detailState.key === requestKey ? detailState.error : "";
   const detail = detailState.key === requestKey ? detailState.data : null;
 
-  const remaining = getRemainingUses(detail);
-  const redemptions = Array.isArray(detail?.redemptions) ? detail.redemptions : [];
+  const reservations = Array.isArray(detail?.reservations) ? detail.reservations : [];
+  const redemption = detail?.redemption || null;
   const eligibleForRevoke = canRevokeCode(detail, currentUser);
   const pastExpirationNotice =
     detail?.is_expired === true && detail?.status === "ACTIVE";
@@ -113,11 +132,11 @@ function AccessCodeDetailsModal({
           <div className={styles.headerCopy}>
             <P12B className={styles.eyebrow}>Access Code Inspection</P12B>
             <H4B id={titleId} className={styles.title}>
-              {detail?.code_prefix || `Code ID ${codeId}`}
+              {detail?.code || "Access Code Details"}
             </H4B>
             <P14 id={descriptionId} className={styles.subtitle}>
-              Inspect lifecycle metadata and verified school redemptions. Full plaintext
-              codes are never stored after generation.
+              Inspect lifecycle metadata, reservation audit, and permanent school
+              assignment.
             </P14>
           </div>
 
@@ -126,11 +145,13 @@ function AccessCodeDetailsModal({
               className={`${tableStyles.statusBadge} ${
                 detail.status === "ACTIVE"
                   ? tableStyles.statusActive
-                  : detail.status === "EXHAUSTED"
-                    ? tableStyles.statusExhausted
-                    : detail.status === "REVOKED"
-                      ? tableStyles.statusRevoked
-                      : tableStyles.statusExpired
+                  : detail.status === "RESERVED"
+                    ? tableStyles.statusReserved
+                    : detail.status === "REDEEMED"
+                      ? tableStyles.statusRedeemed
+                      : detail.status === "REVOKED"
+                        ? tableStyles.statusRevoked
+                        : tableStyles.statusExpired
               }`}
             >
               <P12B className={tableStyles.statusText}>{detail.status}</P12B>
@@ -173,21 +194,29 @@ function AccessCodeDetailsModal({
               <section className={styles.section} aria-label="Code metadata">
                 <P12B className={styles.sectionHeading}>Code Metadata</P12B>
                 <dl className={styles.infoGrid}>
-                  <div className={styles.infoItem}>
+                  <div className={`${styles.infoItem} ${styles.infoItemWide}`}>
                     <dt>
-                      <P12 className={styles.infoLabel}>Code ID</P12>
+                      <P12 className={styles.infoLabel}>Access Code</P12>
                     </dt>
                     <dd>
-                      <P14B className={styles.infoValue}>{detail.id}</P14B>
-                    </dd>
-                  </div>
-
-                  <div className={styles.infoItem}>
-                    <dt>
-                      <P12 className={styles.infoLabel}>Code Prefix</P12>
-                    </dt>
-                    <dd>
-                      <code className={styles.monoValue}>{detail.code_prefix}</code>
+                      {detail.code ? (
+                        <div className={tableStyles.rowActions}>
+                          <code className={styles.monoValue}>{detail.code}</code>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyCode(detail.code)}
+                            className={tableStyles.detailsBtn}
+                          >
+                            <P12B className={tableStyles.btnText}>
+                              {isCopied ? "Copied" : "Copy Code"}
+                            </P12B>
+                          </button>
+                        </div>
+                      ) : (
+                        <P14 className={styles.infoValue}>
+                          Legacy access code (hash-only — plaintext not recoverable)
+                        </P14>
+                      )}
                     </dd>
                   </div>
 
@@ -209,37 +238,19 @@ function AccessCodeDetailsModal({
                     <dd>
                       <P14B className={styles.infoValue}>
                         {detail.is_eligible
-                          ? "Eligible for registration"
-                          : "Not eligible for future redemptions"}
+                          ? "Available for one school registration"
+                          : "Not eligible for new registration"}
                       </P14B>
                     </dd>
                   </div>
 
                   <div className={styles.infoItem}>
                     <dt>
-                      <P12 className={styles.infoLabel}>Maximum Uses</P12>
-                    </dt>
-                    <dd>
-                      <P14B className={styles.infoValue}>{detail.max_uses}</P14B>
-                    </dd>
-                  </div>
-
-                  <div className={styles.infoItem}>
-                    <dt>
-                      <P12 className={styles.infoLabel}>Times Redeemed</P12>
-                    </dt>
-                    <dd>
-                      <P14B className={styles.infoValue}>{detail.times_redeemed}</P14B>
-                    </dd>
-                  </div>
-
-                  <div className={styles.infoItem}>
-                    <dt>
-                      <P12 className={styles.infoLabel}>Remaining Uses</P12>
+                      <P12 className={styles.infoLabel}>Usage Policy</P12>
                     </dt>
                     <dd>
                       <P14B className={styles.infoValue}>
-                        {remaining !== null ? remaining : "—"}
+                        Single-use (1 school application)
                       </P14B>
                     </dd>
                   </div>
@@ -270,13 +281,22 @@ function AccessCodeDetailsModal({
 
                   <div className={styles.infoItem}>
                     <dt>
-                      <P12 className={styles.infoLabel}>Last Redemption</P12>
+                      <P12 className={styles.infoLabel}>Reserved At</P12>
                     </dt>
                     <dd>
                       <P14 className={styles.infoValue}>
-                        {detail.last_redeemed_at
-                          ? formatAccessCodeDateTime(detail.last_redeemed_at)
-                          : "Not yet redeemed"}
+                        {formatAccessCodeDateTime(detail.reserved_at, "Not reserved")}
+                      </P14>
+                    </dd>
+                  </div>
+
+                  <div className={styles.infoItem}>
+                    <dt>
+                      <P12 className={styles.infoLabel}>Redeemed At</P12>
+                    </dt>
+                    <dd>
+                      <P14 className={styles.infoValue}>
+                        {formatAccessCodeDateTime(detail.redeemed_at, "Not yet redeemed")}
                       </P14>
                     </dd>
                   </div>
@@ -309,52 +329,95 @@ function AccessCodeDetailsModal({
                 </dl>
               </section>
 
-              <section className={styles.section} aria-label="Redemption history">
+              <section className={styles.section} aria-label="Permanent school assignment">
                 <div className={styles.sectionTitleRow}>
-                  <P12B className={styles.sectionHeading}>Redemption History</P12B>
+                  <P12B className={styles.sectionHeading}>Approved School Assignment</P12B>
                   <P12 className={styles.redemptionCount}>
-                    {redemptions.length}{" "}
-                    {redemptions.length === 1 ? "redemption" : "redemptions"}
+                    {redemption ? "1 of 1 school assigned" : "Unredeemed (0 of 1)"}
                   </P12>
                 </div>
 
-                {redemptions.length === 0 ? (
+                {!redemption ? (
                   <div className={styles.emptyRedemptions}>
                     <P14 className={styles.emptyText}>
-                      No schools have redeemed this access code yet.
+                      No school has redeemed this single-use access code yet.
                     </P14>
                   </div>
                 ) : (
                   <div className={styles.redemptionList}>
-                    {redemptions.map((entry) => (
+                    <article className={styles.redemptionCard}>
+                      <div className={styles.redemptionHeader}>
+                        <P14B className={styles.schoolName}>
+                          {redemption.school_name || `School #${redemption.school_id}`}
+                        </P14B>
+                        <P12 className={styles.redeemedDate}>
+                          {formatAccessCodeDateTime(redemption.redeemed_at)}
+                        </P12>
+                      </div>
+                      <div className={styles.redemptionMeta}>
+                        <P12 className={styles.redemptionMetaText}>
+                          School ID: <strong>{redemption.school_id}</strong>
+                        </P12>
+                        <P12 className={styles.redemptionMetaText}>
+                          Applicant Email:{" "}
+                          <strong>{redemption.applicant_email || "—"}</strong>
+                        </P12>
+                        {redemption.application_id && (
+                          <P12 className={styles.redemptionMetaText}>
+                            Application ID: <strong>{redemption.application_id}</strong>
+                          </P12>
+                        )}
+                      </div>
+                    </article>
+                  </div>
+                )}
+              </section>
+
+              {reservations.length > 0 && (
+                <section className={styles.section} aria-label="Reservation audit">
+                  <div className={styles.sectionTitleRow}>
+                    <P12B className={styles.sectionHeading}>Reservation Audit</P12B>
+                    <P12 className={styles.redemptionCount}>
+                      {reservations.length}{" "}
+                      {reservations.length === 1 ? "reservation" : "reservations"}
+                    </P12>
+                  </div>
+                  <div className={styles.redemptionList}>
+                    {reservations.map((entry) => (
                       <article key={entry.id} className={styles.redemptionCard}>
                         <div className={styles.redemptionHeader}>
                           <P14B className={styles.schoolName}>
-                            {entry.school_name || `School #${entry.school_id}`}
+                            Application #{entry.application_id}
                           </P14B>
-                          <P12 className={styles.redeemedDate}>
-                            {formatAccessCodeDateTime(entry.redeemed_at)}
-                          </P12>
+                          <P12 className={styles.redeemedDate}>{entry.status}</P12>
                         </div>
                         <div className={styles.redemptionMeta}>
-                          <P12 className={styles.redemptionMetaText}>
-                            School ID: <strong>{entry.school_id}</strong>
-                          </P12>
                           <P12 className={styles.redemptionMetaText}>
                             Applicant Email:{" "}
                             <strong>{entry.applicant_email || "—"}</strong>
                           </P12>
-                          {entry.application_id && (
+                          <P12 className={styles.redemptionMetaText}>
+                            Reserved:{" "}
+                            <strong>{formatAccessCodeDateTime(entry.reserved_at)}</strong>
+                          </P12>
+                          {entry.released_at && (
                             <P12 className={styles.redemptionMetaText}>
-                              Application ID: <strong>{entry.application_id}</strong>
+                              Released:{" "}
+                              <strong>{formatAccessCodeDateTime(entry.released_at)}</strong>
+                            </P12>
+                          )}
+                          {entry.converted_at && (
+                            <P12 className={styles.redemptionMetaText}>
+                              Converted:{" "}
+                              <strong>{formatAccessCodeDateTime(entry.converted_at)}</strong>
                             </P12>
                           )}
                         </div>
                       </article>
                     ))}
                   </div>
-                )}
-              </section>
+                </section>
+              )}
             </>
           ) : null}
         </div>

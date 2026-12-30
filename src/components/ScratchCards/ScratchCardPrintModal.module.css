@@ -1,0 +1,356 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: color-mix(in srgb, var(--tertiary-darker) 62%, transparent);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 96rem;
+  max-height: 92vh;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 2rem 2.4rem 1.6rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.toolbarCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.eyebrow {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.title {
+  font-size: 2rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.3rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.toolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.actionBtn {
+  width: auto !important;
+  min-height: 4rem !important;
+  padding: 0.75rem 1.5rem !important;
+  font-size: 1.25rem !important;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2rem 2.4rem;
+  background-color: var(--background-alt);
+}
+
+.securityBanner {
+  width: 100%;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+  padding: 4rem 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.emptyTitle {
+  font-size: 1.6rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.printGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.printCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.8rem;
+  border-radius: 1.2rem;
+  border: 1.5px dashed var(--border-strong);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  break-inside: avoid;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--primary);
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.brandName {
+  font-size: 1.15rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.schoolName {
+  font-size: 1.4rem !important;
+  font-weight: 700;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.serialTag {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+
+.serialText {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.1rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.studentRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.scopeRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+}
+
+.fieldLabel {
+  font-size: 1.05rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 0.15rem;
+}
+
+.fieldValue {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.fieldValueMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.25rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.fieldValueSmall {
+  font-size: 1.2rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.pinPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  background: linear-gradient(
+    135deg,
+    var(--primary-lighter) 0%,
+    var(--secondary-lighter) 100%
+  );
+  text-align: center;
+}
+
+.pinLabel {
+  font-size: 1.05rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.pinValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--tertiary-darker);
+  margin: 0;
+}
+
+.pinVisibleScreen,
+.pinMaskedScreen {
+  display: inline;
+}
+
+.pinPrintOnly {
+  display: none;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.instructions,
+.issuedDate {
+  font-size: 1.05rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 780px) {
+  .printGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 1rem;
+  }
+
+  .toolbar,
+  .body {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media print {
+  .backdrop {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+
+  .dialog {
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .toolbar,
+  .securityBanner {
+    display: none !important;
+  }
+
+  .body {
+    padding: 0;
+    background: var(--surface);
+    overflow: visible;
+  }
+
+  .printGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .printCard {
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+
+  .pinVisibleScreen,
+  .pinMaskedScreen {
+    display: none !important;
+  }
+
+  .pinPrintOnly {
+    display: inline !important;
+  }
+}

@@ -62,6 +62,9 @@ import SchoolApplicationsPage, {
 import SchoolDetailsPage, {
   loader as schoolDetailsLoader,
 } from "./pages/SchoolDetailsPage";
+import ScratchCardsPage, {
+  loader as scratchCardsLoader,
+} from "./pages/ScratchCardsPage";
 import ScoreEntryControlPage, {
   loader as scoreEntryControlLoader,
 } from "./pages/ScoreEntryControlPage";
@@ -193,6 +196,11 @@ const router = createBrowserRouter([
         path: "access-codes",
         element: <AccessCodesPage />,
         loader: accessCodesLoader,
+      },
+      {
+        path: "scratch-cards",
+        element: <ScratchCardsPage />,
+        loader: scratchCardsLoader,
       },
       {
         path: "students",

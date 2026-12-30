@@ -3,11 +3,11 @@ import AuthShell from "../shared/AuthShell";
 import ResetPasswordForm from "./ResetPasswordForm";
 import styles from "./ResetPassword.module.css";
 
-function ResetPassword({ initialEmail = "", initialCode = "" }) {
+function ResetPassword({ initialEmail = "", noticeMessage = "" }) {
   return (
     <AuthShell
       title="Reset your password"
-      subtitle="Enter your email, recovery verification code, and a new password."
+      subtitle="Enter the verification code received by email along with your email address and new password."
       asideHeadline="Complete Account Recovery Securely"
       asideDescription="Once verified, your new password takes effect immediately and clears any temporary password flags."
       footer={
@@ -23,7 +23,7 @@ function ResetPassword({ initialEmail = "", initialCode = "" }) {
     >
       <ResetPasswordForm
         initialEmail={initialEmail}
-        initialCode={initialCode}
+        noticeMessage={noticeMessage}
       />
     </AuthShell>
   );

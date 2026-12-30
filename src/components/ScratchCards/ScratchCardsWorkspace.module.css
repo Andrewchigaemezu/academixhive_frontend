@@ -1,0 +1,201 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.headerCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 2.2rem 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--primary) 6%, var(--surface)) 100%
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 72rem;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.rolePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--tertiary);
+  color: var(--text-inverse);
+}
+
+.rolePillText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.scopePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  color: var(--text-secondary);
+}
+
+.scopePillText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.schoolPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--supporting) 30%, transparent);
+  background-color: var(--supporting-lighter);
+  color: var(--supporting-dark);
+}
+
+.schoolPillText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.heading {
+  font-size: 2.3rem !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.headerBtn {
+  width: auto !important;
+  min-height: 4.3rem !important;
+  padding: 0.9rem 1.8rem !important;
+}
+
+.workspaceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.workspaceTitle {
+  font-size: 1.85rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.workspaceBody {
+  max-width: 68rem;
+  font-size: 1.4rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.schoolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(23rem, 1fr));
+  gap: 1.2rem;
+}
+
+.schoolChoiceBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--background);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.schoolChoiceBtn:hover {
+  border-color: var(--primary);
+  background-color: var(--surface);
+}
+
+.choiceName {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.choiceMeta {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.emptySchoolText {
+  font-size: 1.35rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+@media (max-width: 640px) {
+  .headerCard {
+    padding: 1.8rem 1.6rem;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerBtn {
+    width: 100% !important;
+  }
+}
