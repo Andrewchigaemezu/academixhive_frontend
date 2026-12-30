@@ -109,6 +109,7 @@ function ComputationRunsTab({
     Boolean(canViewRuns && schoolId && activeRunId)
   );
   const [detailError, setDetailError] = useState("");
+  const [detailErrorInfo, setDetailErrorInfo] = useState(null);
 
   const runsAbortRef = useRef(null);
   const detailAbortRef = useRef(null);
@@ -182,9 +183,10 @@ function ComputationRunsTab({
 
       setLoadingDetail(true);
       setDetailError("");
+      setDetailErrorInfo(null);
 
       try {
-        const [runMeta, resultsPayload] = await Promise.all([
+        const [metaRes, resultsRes] = await Promise.allSettled([
           getComputationRun(validId, { signal: controller.signal }),
           getComputationRunResults(validId, { signal: controller.signal }),
         ]);
@@ -193,10 +195,27 @@ function ComputationRunsTab({
           return;
         }
 
-        setRunDetail(runMeta || resultsPayload?.run || null);
-        setStudentResults(
-          Array.isArray(resultsPayload?.results) ? resultsPayload.results : []
-        );
+        const runMeta = metaRes.status === "fulfilled" ? metaRes.value : null;
+        if (resultsRes.status === "fulfilled") {
+          const resultsPayload = resultsRes.value;
+          setRunDetail(runMeta || resultsPayload?.run || null);
+          setStudentResults(
+            Array.isArray(resultsPayload?.results) ? resultsPayload.results : []
+          );
+          setDetailError("");
+          setDetailErrorInfo(null);
+        } else {
+          const norm = normalizeApiError(resultsRes.reason);
+          if (norm.isCanceled) {
+            return;
+          }
+          setRunDetail(runMeta);
+          setStudentResults([]);
+          setDetailError(
+            norm.message || "Unable to load computation run details and results."
+          );
+          setDetailErrorInfo(norm);
+        }
       } catch (error) {
         const norm = normalizeApiError(error);
         if (norm.isCanceled || seq !== detailSeqRef.current) {
@@ -207,6 +226,7 @@ function ComputationRunsTab({
         setDetailError(
           norm.message || "Unable to load computation run details and results."
         );
+        setDetailErrorInfo(norm);
       } finally {
         if (seq === detailSeqRef.current && !controller.signal.aborted) {
           setLoadingDetail(false);
@@ -332,30 +352,35 @@ function ComputationRunsTab({
     detailAbortRef.current = controller;
     const seq = ++detailSeqRef.current;
 
-    Promise.all([
+    Promise.allSettled([
       getComputationRun(activeRunId, { signal: controller.signal }),
       getComputationRunResults(activeRunId, { signal: controller.signal }),
     ])
-      .then(([runMeta, resultsPayload]) => {
+      .then(([metaRes, resultsRes]) => {
         if (seq !== detailSeqRef.current || controller.signal.aborted) {
           return;
         }
-        setRunDetail(runMeta || resultsPayload?.run || null);
-        setStudentResults(
-          Array.isArray(resultsPayload?.results) ? resultsPayload.results : []
-        );
-        setDetailError("");
-      })
-      .catch((error) => {
-        const norm = normalizeApiError(error);
-        if (norm.isCanceled || seq !== detailSeqRef.current) {
+        const runMeta = metaRes.status === "fulfilled" ? metaRes.value : null;
+        if (resultsRes.status === "fulfilled") {
+          const resultsPayload = resultsRes.value;
+          setRunDetail(runMeta || resultsPayload?.run || null);
+          setStudentResults(
+            Array.isArray(resultsPayload?.results) ? resultsPayload.results : []
+          );
+          setDetailError("");
+          setDetailErrorInfo(null);
           return;
         }
-        setRunDetail(null);
+        const norm = normalizeApiError(resultsRes.reason);
+        if (norm.isCanceled) {
+          return;
+        }
+        setRunDetail(runMeta);
         setStudentResults([]);
         setDetailError(
           norm.message || "Unable to load computation run details and results."
         );
+        setDetailErrorInfo(norm);
       })
       .finally(() => {
         if (seq === detailSeqRef.current && !controller.signal.aborted) {
@@ -538,6 +563,7 @@ function ComputationRunsTab({
     setRunDetail(null);
     setStudentResults([]);
     setDetailError("");
+    setDetailErrorInfo(null);
     setLoadingDetail(true);
     onSelectRunId?.(String(runId));
   }
@@ -547,6 +573,7 @@ function ComputationRunsTab({
     setRunDetail(null);
     setStudentResults([]);
     setDetailError("");
+    setDetailErrorInfo(null);
     setLoadingDetail(false);
     onSelectRunId?.("");
     fetchRuns({
@@ -598,6 +625,7 @@ function ComputationRunsTab({
           }
           isLoading={loadingDetail}
           error={detailError}
+          errorInfo={detailErrorInfo}
           onBack={handleCloseRunDetail}
           onRetry={() => fetchRunDetail(activeRunId)}
         />

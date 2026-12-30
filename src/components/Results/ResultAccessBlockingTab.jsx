@@ -6,7 +6,7 @@ import {
 } from "../../api/academicSetupApi";
 import { normalizeApiError } from "../../api/apiClient";
 import {
-  getComputationRunResults,
+  getAccessBlockRunStudents,
   listComputationRuns,
   setTermResultAccessBlock,
 } from "../../api/resultsApi";
@@ -43,14 +43,8 @@ function formatClassLabel(schoolClass) {
 }
 
 function resolveStudentDisplayName(row) {
-  if (typeof row?.full_name === "string" && row.full_name.trim()) {
-    return row.full_name.trim();
-  }
-  const parts = [row?.surname, row?.first_name, row?.other_name]
-    .filter((p) => typeof p === "string" && p.trim())
-    .map((p) => p.trim());
-  if (parts.length > 0) {
-    return parts.join(" ");
+  if (typeof row?.name === "string" && row.name.trim()) {
+    return row.name.trim();
   }
   return "Student name unavailable";
 }
@@ -85,7 +79,6 @@ function ResultAccessBlockingTab({ authContext }) {
   const [selectedRunId, setSelectedRunId] = useState("");
 
   // Student term results inside selected run
-  const [loadedRun, setLoadedRun] = useState(null);
   const [studentResults, setStudentResults] = useState([]);
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [studentsError, setStudentsError] = useState("");
@@ -196,7 +189,6 @@ function ResultAccessBlockingTab({ authContext }) {
       studentsAbortRef.current?.abort();
       const validRunId = parsePosInt(runIdValue);
       if (!canBlockResultAccess || !schoolId || !validRunId) {
-        setLoadedRun(null);
         setStudentResults([]);
         setStudentsError("");
         setLoadingStudents(false);
@@ -211,22 +203,20 @@ function ResultAccessBlockingTab({ authContext }) {
       setStudentsError("");
 
       try {
-        const payload = await getComputationRunResults(validRunId, {
+        const payload = await getAccessBlockRunStudents(validRunId, {
           signal: controller.signal,
         });
         if (seq !== studentsSeqRef.current || controller.signal.aborted) {
           return;
         }
-        setLoadedRun(payload?.run || null);
         setStudentResults(
-          Array.isArray(payload?.results) ? payload.results : []
+          Array.isArray(payload?.students) ? payload.students : []
         );
       } catch (error) {
         const norm = normalizeApiError(error);
         if (norm.isCanceled || seq !== studentsSeqRef.current) {
           return;
         }
-        setLoadedRun(null);
         setStudentResults([]);
         setStudentsError(
           norm.message ||
@@ -259,7 +249,6 @@ function ResultAccessBlockingTab({ authContext }) {
       ) {
         setMatchingRuns([]);
         setSelectedRunId("");
-        setLoadedRun(null);
         setStudentResults([]);
         setRunsError("");
         setStudentsError("");
@@ -276,7 +265,6 @@ function ResultAccessBlockingTab({ authContext }) {
       setRunsError("");
       setMatchingRuns([]);
       setSelectedRunId("");
-      setLoadedRun(null);
       setStudentResults([]);
       setStudentsError("");
 
@@ -436,7 +424,6 @@ function ResultAccessBlockingTab({ authContext }) {
     setDependentsError("");
     setMatchingRuns([]);
     setSelectedRunId("");
-    setLoadedRun(null);
     setStudentResults([]);
     setRunsError("");
     setStudentsError("");
@@ -475,7 +462,7 @@ function ResultAccessBlockingTab({ authContext }) {
     }
 
     const { row, nextBlocked } = confirmTarget;
-    const termResultId = row.id;
+    const termResultId = row.student_term_result_id;
     pendingTermResultIdRef.current = termResultId;
     setPendingTermResultId(termResultId);
     setActionError("");
@@ -489,7 +476,7 @@ function ResultAccessBlockingTab({ authContext }) {
 
       setStudentResults((prev) =>
         prev.map((item) =>
-          Number(item.id) === Number(termResultId)
+          Number(item.student_term_result_id) === Number(termResultId)
             ? { ...item, is_access_blocked: Boolean(updated.is_access_blocked) }
             : item
         )
@@ -525,9 +512,7 @@ function ResultAccessBlockingTab({ authContext }) {
   const selectedClassObj =
     classes.find((c) => String(c.id) === String(selectedClassId)) || null;
   const selectedRunObj =
-    loadedRun ||
-    matchingRuns.find((r) => String(r.id) === String(selectedRunId)) ||
-    null;
+    matchingRuns.find((r) => String(r.id) === String(selectedRunId)) || null;
 
   return (
     <div
@@ -871,19 +856,22 @@ function ResultAccessBlockingTab({ authContext }) {
                   <tr>
                     <th>Reg. Number</th>
                     <th>Student Name</th>
-                    <th>Final Average</th>
                     <th>Public Access Status</th>
                     <th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredStudents.map((row) => {
-                    const isRowPending = pendingTermResultId === row.id;
+                    const rowTermResultId = row.student_term_result_id;
+                    const isRowPending = pendingTermResultId === rowTermResultId;
                     const studentName = resolveStudentDisplayName(row);
                     const isBlocked = Boolean(row.is_access_blocked);
 
                     return (
-                      <tr key={row.id}>
+                      <tr
+                        key={rowTermResultId}
+                        data-student-id={row.student_id}
+                      >
                         <td className={styles.monoCell}>
                           {row.registration_number || "—"}
                         </td>
@@ -891,12 +879,6 @@ function ResultAccessBlockingTab({ authContext }) {
                           <P14B className={styles.studentName}>
                             {studentName}
                           </P14B>
-                        </td>
-                        <td>
-                          {row.final_average !== null &&
-                          row.final_average !== undefined
-                            ? row.final_average
-                            : "—"}
                         </td>
                         <td>
                           <span

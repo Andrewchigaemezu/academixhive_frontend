@@ -61,7 +61,7 @@ const TAB_FOUNDATION_INFO = {
       "Withhold or restore public scratch-card result access for individual computed student term results while preserving internal records across recomputations.",
     permissions: "view_results + block_result_access",
     endpoints:
-      "GET /api/results/runs/<run_id>/students, PATCH /api/results/term-results/<term_result_id>/access-block",
+      "GET /api/results/runs/<run_id>/access-block-students, PATCH /api/results/term-results/<term_result_id>/access-block",
   },
 };
 

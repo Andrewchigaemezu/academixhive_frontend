@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { isScratchCardCoverageError } from "../../api/resultsApi";
 import { H4B } from "../../utilities/H4";
 import P12, { P12B } from "../../utilities/P12";
 import P14, { P14B } from "../../utilities/P14";
@@ -55,6 +56,7 @@ function RunResultsPanel({
   classLabel = "",
   isLoading = false,
   error = "",
+  errorInfo = null,
   onBack,
   onRetry,
 }) {
@@ -83,6 +85,16 @@ function RunResultsPanel({
     const start = (safePage - 1) * STUDENTS_PER_PAGE;
     return filteredResults.slice(start, start + STUDENTS_PER_PAGE);
   }, [filteredResults, safePage]);
+
+  const isCoverageBlocked = isScratchCardCoverageError(errorInfo);
+  const effectiveErrorMessage = error || errorInfo?.message || "";
+  const coverageSummary =
+    isCoverageBlocked && errorInfo?.coverage
+      ? ` (${errorInfo.coverage.covered_students} of ${errorInfo.coverage.total_students} students covered; ${errorInfo.coverage.missing_students} missing active Scratch Card${errorInfo.coverage.missing_students === 1 ? "" : "s"}).`
+      : "";
+  const coverageDisplayMessage = isCoverageBlocked
+    ? `${effectiveErrorMessage || "Access to these computed results is restricted because Scratch Card coverage is incomplete."}${coverageSummary}`
+    : effectiveErrorMessage;
 
   return (
     <div className={styles.stack}>
@@ -115,12 +127,18 @@ function RunResultsPanel({
             Loading computation run details and computed student results...
           </P14>
         </section>
-      ) : error ? (
+      ) : !run && effectiveErrorMessage ? (
         <div className={styles.errorStack}>
           <FormError
-            variant="error"
-            title="Unable to load computation run"
-            message={error}
+            variant={isCoverageBlocked ? "warning" : "error"}
+            title={
+              isCoverageBlocked
+                ? "Scratch Card Coverage Required"
+                : errorInfo?.status === 403
+                  ? "Access Restricted"
+                  : "Unable to load computation run"
+            }
+            message={coverageDisplayMessage}
           />
           {onRetry && (
             <div>
@@ -242,7 +260,34 @@ function RunResultsPanel({
             </dl>
           </section>
 
-          {/* Computed Student Results Table */}
+          {/* Computed Student Results Table or Restricted Notice */}
+          {effectiveErrorMessage ? (
+            <div className={styles.errorStack}>
+              <FormError
+                variant={isCoverageBlocked ? "warning" : "error"}
+                title={
+                  isCoverageBlocked
+                    ? "Scratch Card Coverage Required"
+                    : errorInfo?.status === 403
+                      ? "Access Restricted"
+                      : "Unable to load computed student results"
+                }
+                message={coverageDisplayMessage}
+              />
+              {onRetry && (
+                <div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={onRetry}
+                    className={styles.backBtn}
+                  >
+                    Retry
+                  </Button>
+                </div>
+              )}
+            </div>
+          ) : (
           <section className={styles.card} aria-labelledby="run-students-heading">
             <div className={styles.studentsHeader}>
               <div>
@@ -504,6 +549,7 @@ function RunResultsPanel({
               </>
             )}
           </section>
+          )}
         </>
       )}
     </div>

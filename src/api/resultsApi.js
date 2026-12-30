@@ -28,6 +28,17 @@ export const RESULT_RUN_STATUS_META = {
 
 export const RESULTS_TAB_IDS = ["compute", "runs", "publish", "access-block"];
 
+export const SCRATCH_CARD_COVERAGE_INCOMPLETE_CODE =
+  "SCRATCH_CARD_COVERAGE_INCOMPLETE";
+
+export function isScratchCardCoverageError(error) {
+  return Boolean(
+    error &&
+      error.status === 403 &&
+      error.code === SCRATCH_CARD_COVERAGE_INCOMPLETE_CODE
+  );
+}
+
 function parsePositiveInt(value, fieldName) {
   if (
     value === null ||
@@ -248,6 +259,22 @@ export async function getComputationRunResults(runId, { signal } = {}) {
   return {
     run: data.run ?? null,
     results: Array.isArray(data.results) ? data.results : [],
+  };
+}
+
+/**
+ * GET /api/results/runs/<run_id>/access-block-students
+ * Restricted student identity & block-status listing for ResultAccessBlockingTab.
+ */
+export async function getAccessBlockRunStudents(runId, { signal } = {}) {
+  const id = parsePositiveInt(runId, "runId");
+  const response = await apiClient.get(
+    `/api/results/runs/${id}/access-block-students`,
+    { signal }
+  );
+  const data = response.data || {};
+  return {
+    students: Array.isArray(data.students) ? data.students : [],
   };
 }
 

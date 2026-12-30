@@ -98,9 +98,22 @@ export function normalizeApiError(error) {
         ? data.code
         : null;
 
+    const coverage =
+      typeof data === "object" &&
+      data !== null &&
+      data.coverage !== null &&
+      typeof data.coverage === "object"
+        ? {
+            total_students: Number(data.coverage.total_students ?? 0),
+            covered_students: Number(data.coverage.covered_students ?? 0),
+            missing_students: Number(data.coverage.missing_students ?? 0),
+          }
+        : null;
+
     return {
       message: String(message),
       code,
+      coverage,
       status: response.status,
       isCanceled: false,
       isNormalizedApiError: true,
@@ -110,6 +123,7 @@ export function normalizeApiError(error) {
   return {
     message: "Unable to connect to AcademixHive servers. Please check your connection and try again.",
     code: "NETWORK_ERROR",
+    coverage: null,
     status: null,
     isCanceled: false,
     isNormalizedApiError: true,
