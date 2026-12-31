@@ -8,15 +8,17 @@ import {
 } from "../api/academicSetupApi";
 import { normalizeApiError } from "../api/apiClient";
 import {
-  formatStudentFullName,
+  getVisibleRegistrationConfirmation,
   registerStudent,
   resolveStudentAuthContext,
+  resolveStudentPlacementLabels,
 } from "../api/studentsApi";
 import { getMyTeachingAssignments } from "../api/teacherAssignmentsApi";
 import store from "../app/store";
 import FormError from "../components/shared/FormError";
 import StudentForm from "../components/StudentManagement/StudentForm";
 import StudentManagementShell from "../components/StudentManagement/StudentManagementShell";
+import StudentRegistrationConfirmation from "../components/StudentManagement/StudentRegistrationConfirmation";
 import {
   selectActiveSchool,
   selectCurrentUser,
@@ -186,6 +188,14 @@ export default function RegisterStudentPage() {
   const [placementLoadError, setPlacementLoadError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [apiError, setApiError] = useState("");
+  const [formResetKey, setFormResetKey] = useState(0);
+  const [confirmationState, setConfirmationState] = useState({
+    schoolId: null,
+    student: null,
+    placement: null,
+  });
+
+  const regNumberInputRef = useRef(null);
 
   const lastLoadedSchoolIdRef = useRef(loaderData.loadedSchoolId ?? null);
   useEffect(() => {
@@ -328,6 +338,15 @@ export default function RegisterStudentPage() {
     setIsSubmitting(true);
     setApiError("");
 
+    const resolvedPlacement = resolveStudentPlacementLabels({
+      sessions: availableSessions,
+      terms: availableTerms,
+      classes: availableClasses,
+      academicSessionId: values.academic_session_id,
+      academicTermId: values.academic_term_id,
+      schoolClassId: values.school_class_id,
+    });
+
     try {
       const created = await registerStudent({
         ...values,
@@ -336,17 +355,13 @@ export default function RegisterStudentPage() {
           : {}),
       });
 
-      navigate(`/dashboard/students/${created.id}`, {
-        state: {
-          feedback: {
-            type: "success",
-            title: "Student registered successfully",
-            message: `${formatStudentFullName(created)} (${
-              created.registration_number
-            }) has been registered with enrollment and initial term placement.`,
-          },
-        },
+      setConfirmationState({
+        schoolId:
+          authContext.targetSchoolId ?? loaderData.loadedSchoolId ?? null,
+        student: created,
+        placement: resolvedPlacement,
       });
+      setFormResetKey((prev) => prev + 1);
     } catch (error) {
       const normalized = normalizeApiError(error);
       setApiError(
@@ -356,6 +371,34 @@ export default function RegisterStudentPage() {
       setIsSubmitting(false);
     }
   }
+
+  function handleRegisterAnother() {
+    const inputEl = regNumberInputRef.current;
+    if (inputEl && typeof inputEl.focus === "function") {
+      try {
+        inputEl.focus({ preventScroll: true });
+      } catch {
+        inputEl.focus();
+      }
+    }
+  }
+
+  function handleDismissConfirmation() {
+    setConfirmationState({
+      schoolId: null,
+      student: null,
+      placement: null,
+    });
+  }
+
+  const activeSchoolScopeId = authContext.isSuperAdmin
+    ? (authContext.targetSchoolId ?? null)
+    : (authContext.targetSchoolId ?? loaderData.loadedSchoolId ?? null);
+  const visibleConfirmation = getVisibleRegistrationConfirmation({
+    confirmationState,
+    loadedSchoolId: loaderData.loadedSchoolId ?? null,
+    targetSchoolId: activeSchoolScopeId,
+  });
 
   return (
     <StudentManagementShell
@@ -393,23 +436,37 @@ export default function RegisterStudentPage() {
           </div>
         </div>
       ) : (
-        <StudentForm
-          mode="create"
-          sessions={availableSessions}
-          terms={availableTerms}
-          classes={availableClasses}
-          selectedSessionId={effectiveSessionId}
-          selectedTermId={effectiveTermId}
-          selectedClassId={effectiveClassId}
-          loadingPlacementOptions={loadingPlacementOptions}
-          isSubmitting={isSubmitting}
-          apiError={apiError || placementLoadError}
-          onSessionChange={handleSessionChange}
-          onTermChange={handleTermChange}
-          onClassChange={handleClassChange}
-          onSubmit={handleSubmitRegistration}
-          onCancel={() => navigate("/dashboard/students")}
-        />
+        <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+          {visibleConfirmation && (
+            <StudentRegistrationConfirmation
+              student={visibleConfirmation.student}
+              placement={visibleConfirmation.placement}
+              canViewStudents={authContext.canViewStudents}
+              onRegisterAnother={handleRegisterAnother}
+              onDismiss={handleDismissConfirmation}
+            />
+          )}
+
+          <StudentForm
+            key={`${activeSchoolScopeId ?? "none"}:${formResetKey}`}
+            mode="create"
+            sessions={availableSessions}
+            terms={availableTerms}
+            classes={availableClasses}
+            selectedSessionId={effectiveSessionId}
+            selectedTermId={effectiveTermId}
+            selectedClassId={effectiveClassId}
+            loadingPlacementOptions={loadingPlacementOptions}
+            isSubmitting={isSubmitting}
+            apiError={apiError || placementLoadError}
+            registrationNumberInputRef={regNumberInputRef}
+            onSessionChange={handleSessionChange}
+            onTermChange={handleTermChange}
+            onClassChange={handleClassChange}
+            onSubmit={handleSubmitRegistration}
+            onCancel={() => navigate("/dashboard/students")}
+          />
+        </div>
       )}
     </StudentManagementShell>
   );

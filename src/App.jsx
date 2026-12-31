@@ -53,6 +53,12 @@ import ResultConfigurationPage, {
 import ResultsPage, {
   loader as resultsLoader,
 } from "./pages/ResultsPage";
+import BroadsheetPage, {
+  loader as broadsheetLoader,
+} from "./pages/BroadsheetPage";
+import MasterSheetPage, {
+  loader as masterSheetLoader,
+} from "./pages/MasterSheetPage";
 import SchoolApplicationDetailsPage, {
   loader as schoolApplicationDetailsLoader,
 } from "./pages/SchoolApplicationDetailsPage";
@@ -99,9 +105,9 @@ import StudentTransfersPage, {
 import SubjectTeacherAssignmentsPage, {
   loader as subjectTeacherAssignmentsLoader,
 } from "./pages/SubjectTeacherAssignmentsPage";
-import SuperAdminOverviewPage, {
-  loader as superAdminOverviewLoader,
-} from "./pages/SuperAdminOverviewPage";
+import DashboardOverviewPage, {
+  loader as dashboardOverviewLoader,
+} from "./pages/DashboardOverviewPage";
 import TeacherAssignmentOverviewPage, {
   loader as teacherAssignmentOverviewLoader,
 } from "./pages/TeacherAssignmentOverviewPage";
@@ -169,8 +175,8 @@ const router = createBrowserRouter([
       // { path: "settings", element: <SettingsPage /> },
       {
         index: true,
-        element: <SuperAdminOverviewPage />,
-        loader: superAdminOverviewLoader,
+        element: <DashboardOverviewPage />,
+        loader: dashboardOverviewLoader,
       },
       {
         path: "schools",
@@ -336,6 +342,16 @@ const router = createBrowserRouter([
         path: "results",
         element: <ResultsPage />,
         loader: resultsLoader,
+      },
+      {
+        path: "broadsheet",
+        element: <BroadsheetPage />,
+        loader: broadsheetLoader,
+      },
+      {
+        path: "mastersheet",
+        element: <MasterSheetPage />,
+        loader: masterSheetLoader,
       },
       {
         path: "*",

@@ -5,11 +5,13 @@ import authReducer, {
   markSchoolDeactivated,
   sessionInvalidated,
 } from "../features/auth/authSlice";
+import reportsReducer from "../features/reports/reportsSlice";
 import scratchCardsReducer from "../features/scratchCards/scratchCardsSlice";
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    reports: reportsReducer,
     scratchCards: scratchCardsReducer,
   },
 });

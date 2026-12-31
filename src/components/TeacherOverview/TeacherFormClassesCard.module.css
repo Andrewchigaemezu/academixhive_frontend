@@ -1,0 +1,198 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.85rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0.35rem 0 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.classCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.45rem 1.55rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.classHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.className {
+  font-size: 1.5rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.classMeta {
+  font-size: 1.2rem !important;
+  color: var(--text-secondary);
+  margin: 0.2rem 0 0;
+}
+
+.countPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--supporting-lighter);
+  border: 1px solid color-mix(in srgb, var(--supporting) 30%, transparent);
+  color: var(--supporting-dark);
+}
+
+.countPillText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.studentList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0;
+}
+
+.studentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.75rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.studentName {
+  font-size: 1.25rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.studentReg {
+  font-size: 1.15rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.actionsRow,
+.shortcutsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.actionLink,
+.shortcutLink {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.actionLink:hover,
+.shortcutLink:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+.actionLinkText,
+.shortcutLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.secondaryLink {
+  text-decoration: none;
+  color: var(--supporting-dark);
+}
+
+.secondaryLink:hover {
+  text-decoration: underline;
+}
+
+.secondaryLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.8rem;
+  border-radius: 1rem;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--background);
+}
+
+.emptyTitle {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.35rem !important;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skeletonItem {
+  height: 10rem;
+  border-radius: 1rem;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.7rem;
+  }
+}

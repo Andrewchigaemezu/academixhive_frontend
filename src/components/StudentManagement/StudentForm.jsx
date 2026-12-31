@@ -35,6 +35,7 @@ function StudentForm({
   loadingPlacementOptions = false,
   isSubmitting = false,
   apiError = "",
+  registrationNumberInputRef = null,
   onSessionChange,
   onTermChange,
   onClassChange,
@@ -169,6 +170,7 @@ function StudentForm({
         <div className={styles.grid}>
           {!isEditMode && (
             <Input
+              ref={registrationNumberInputRef}
               id="reg-number-input"
               label="Registration Number"
               required

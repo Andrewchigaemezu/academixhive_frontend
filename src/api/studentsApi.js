@@ -400,3 +400,57 @@ export function resolveStudentAuthContext(
     targetSchoolId,
   };
 }
+
+export function resolveStudentPlacementLabels({
+  sessions = [],
+  terms = [],
+  classes = [],
+  academicSessionId,
+  academicTermId,
+  schoolClassId,
+}) {
+  const safeSessions = Array.isArray(sessions) ? sessions : [];
+  const safeTerms = Array.isArray(terms) ? terms : [];
+  const safeClasses = Array.isArray(classes) ? classes : [];
+
+  const matchedSession = safeSessions.find(
+    (s) => String(s?.id) === String(academicSessionId)
+  );
+  const matchedTerm = safeTerms.find(
+    (t) => String(t?.id) === String(academicTermId)
+  );
+  const matchedClass = safeClasses.find(
+    (c) => String(c?.id) === String(schoolClassId)
+  );
+
+  return {
+    sessionLabel: matchedSession
+      ? matchedSession.name
+      : `Session #${academicSessionId}`,
+    termLabel: matchedTerm
+      ? `Term ${matchedTerm.term_number} — ${matchedTerm.name}`
+      : `Term #${academicTermId}`,
+    classLabel: matchedClass
+      ? `${matchedClass.level} ${matchedClass.arm}`.trim()
+      : `Class #${schoolClassId}`,
+  };
+}
+
+export function getVisibleRegistrationConfirmation({
+  confirmationState,
+  loadedSchoolId = null,
+  targetSchoolId = null,
+}) {
+  if (!confirmationState || !confirmationState.student) {
+    return null;
+  }
+  const expectedLoadedId = loadedSchoolId ?? null;
+  const expectedTargetId = targetSchoolId ?? null;
+  if (
+    confirmationState.schoolId !== expectedLoadedId ||
+    confirmationState.schoolId !== expectedTargetId
+  ) {
+    return null;
+  }
+  return confirmationState;
+}

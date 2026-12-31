@@ -1,0 +1,93 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.85rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0.35rem 0 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  text-decoration: none;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.actionCard:hover {
+  border-color: var(--supporting);
+  background-color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.actionCardEmphasis {
+  border-color: color-mix(in srgb, var(--supporting) 35%, var(--border));
+  background-color: color-mix(in srgb, var(--supporting) 5%, var(--surface));
+}
+
+.actionTitle {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.actionDescription {
+  font-size: 1.25rem !important;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actionCta {
+  font-size: 1.2rem !important;
+  color: var(--primary);
+  margin: 0.2rem 0 0;
+}
+
+.emptyNotice {
+  font-size: 1.3rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.7rem;
+  }
+}

@@ -141,6 +141,22 @@ export const DASHBOARD_NAV_ITEMS = [
     ],
   },
   {
+    id: "broadsheet",
+    label: "Broadsheet",
+    to: "/dashboard/broadsheet",
+    icon: "broadsheet",
+    allowedRoles: [ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ICT_ADMIN],
+    requiredPermissions: ["view_broadsheets"],
+  },
+  {
+    id: "mastersheet",
+    label: "Master Sheet",
+    to: "/dashboard/mastersheet",
+    icon: "masterSheet",
+    allowedRoles: [ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ICT_ADMIN],
+    requiredPermissions: ["view_master_sheets"],
+  },
+  {
     id: "finance",
     label: "Finance",
     to: "/dashboard/finance",

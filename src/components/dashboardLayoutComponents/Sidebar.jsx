@@ -113,6 +113,23 @@ function NavIcon({ name, className }) {
           <line x1="8" y1="17" x2="13" y2="17" />
         </svg>
       );
+    case "broadsheet":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="9" y1="3" x2="9" y2="21" />
+        </svg>
+      );
+    case "masterSheet":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="3" y1="8" x2="21" y2="8" />
+          <line x1="3" y1="14" x2="21" y2="14" />
+          <line x1="10" y1="8" x2="10" y2="21" />
+        </svg>
+      );
     case "finance":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
