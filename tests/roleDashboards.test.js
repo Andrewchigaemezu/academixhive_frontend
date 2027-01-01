@@ -696,7 +696,7 @@ test("Form TEACHER loads class rosters safely and progressive score-sheet + susp
   assert.match(html, /2 Students/);
   assert.match(html, /Amina Sani/);
   assert.match(html, /REG-701/);
-  assert.match(html, /\/dashboard\/students/);
+  assert.match(html, /\/dashboard\/my-classes\/401/);
 });
 
 test("Principal partial endpoint failure preserves available cards and exposes recoverable warning", async () => {

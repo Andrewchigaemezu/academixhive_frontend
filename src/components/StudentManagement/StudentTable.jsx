@@ -11,7 +11,10 @@ function StudentTable({
   totalReturnedCount = 0,
   hasActiveFilters = false,
   canCreateStudents = false,
+  emptyCreateTo = "/dashboard/students/new",
   canManageStatus = false,
+  canViewProfile = true,
+  getStudentProfileUrl = null,
   selectedIds = [],
   pendingStudentId = null,
   isLoading = false,
@@ -42,7 +45,7 @@ function StudentTable({
             this school yet.
           </P14>
           {canCreateStudents && (
-            <Link to="/dashboard/students/new" className={styles.emptyCreateBtn}>
+            <Link to={emptyCreateTo} className={styles.emptyCreateBtn}>
               <P12B className={styles.emptyCreateText}>
                 Register First Student
               </P12B>
@@ -112,9 +115,11 @@ function StudentTable({
               <th scope="col">
                 <P12B className={styles.thLabel}>Status</P12B>
               </th>
-              <th scope="col" className={styles.actionsHeader}>
-                <P12B className={styles.thLabel}>Actions</P12B>
-              </th>
+              {(canViewProfile || canManageStatus) && (
+                <th scope="col" className={styles.actionsHeader}>
+                  <P12B className={styles.thLabel}>Actions</P12B>
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -123,6 +128,10 @@ function StudentTable({
               const isActive = student.is_active !== false;
               const isSelected = selectedSet.has(student.id);
               const isPending = pendingStudentId === student.id;
+              const profileUrl =
+                typeof getStudentProfileUrl === "function"
+                  ? getStudentProfileUrl(student)
+                  : `/dashboard/students/${student.id}`;
 
               return (
                 <tr key={student.id} className={styles.row}>
@@ -145,12 +154,13 @@ function StudentTable({
                   </td>
 
                   <td>
-                    <Link
-                      to={`/dashboard/students/${student.id}`}
-                      className={styles.nameLink}
-                    >
+                    {canViewProfile ? (
+                      <Link to={profileUrl} className={styles.nameLink}>
+                        <P14B className={styles.studentName}>{fullName}</P14B>
+                      </Link>
+                    ) : (
                       <P14B className={styles.studentName}>{fullName}</P14B>
-                    </Link>
+                    )}
                   </td>
 
                   <td>
@@ -167,36 +177,39 @@ function StudentTable({
                     <StudentStatusBadge isActive={isActive} />
                   </td>
 
-                  <td className={styles.actionsCell}>
-                    <div className={styles.actionRow}>
-                      <Link
-                        to={`/dashboard/students/${student.id}`}
-                        className={styles.viewLink}
-                      >
-                        <P12B className={styles.viewLinkText}>View Profile</P12B>
-                      </Link>
+                  {(canViewProfile || canManageStatus) && (
+                    <td className={styles.actionsCell}>
+                      <div className={styles.actionRow}>
+                        {canViewProfile && (
+                          <Link to={profileUrl} className={styles.viewLink}>
+                            <P12B className={styles.viewLinkText}>
+                              View Profile
+                            </P12B>
+                          </Link>
+                        )}
 
-                      {canManageStatus && (
-                        <Button
-                          type="button"
-                          variant={isActive ? "secondary" : "primary"}
-                          isLoading={isPending}
-                          loadingText={
-                            isActive ? "Deactivating..." : "Reactivating..."
-                          }
-                          disabled={pendingStudentId !== null && !isPending}
-                          onClick={() => onRequestStatusToggle(student)}
-                          className={`${styles.toggleBtn} ${
-                            isActive
-                              ? styles.deactivateBtn
-                              : styles.reactivateBtn
-                          }`}
-                        >
-                          {isActive ? "Deactivate" : "Reactivate"}
-                        </Button>
-                      )}
-                    </div>
-                  </td>
+                        {canManageStatus && (
+                          <Button
+                            type="button"
+                            variant={isActive ? "secondary" : "primary"}
+                            isLoading={isPending}
+                            loadingText={
+                              isActive ? "Deactivating..." : "Reactivating..."
+                            }
+                            disabled={pendingStudentId !== null && !isPending}
+                            onClick={() => onRequestStatusToggle(student)}
+                            className={`${styles.toggleBtn} ${
+                              isActive
+                                ? styles.deactivateBtn
+                                : styles.reactivateBtn
+                            }`}
+                          >
+                            {isActive ? "Deactivate" : "Reactivate"}
+                          </Button>
+                        )}
+                      </div>
+                    </td>
+                  )}
                 </tr>
               );
             })}

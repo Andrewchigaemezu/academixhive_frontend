@@ -316,6 +316,220 @@ export function formatStudentFullName(student) {
     .join(" ");
 }
 
+export function getEligibleFormAssignments(formAssignments = []) {
+  if (!Array.isArray(formAssignments)) {
+    return [];
+  }
+  return formAssignments.filter((item) => {
+    if (!item || item.is_active === false) {
+      return false;
+    }
+    const sessionId = Number(item.academic_session_id);
+    const termId = Number(item.academic_term_id);
+    const classId = Number(item.school_class_id);
+    return (
+      Number.isInteger(sessionId) &&
+      sessionId > 0 &&
+      Number.isInteger(termId) &&
+      termId > 0 &&
+      Number.isInteger(classId) &&
+      classId > 0
+    );
+  });
+}
+
+export function findEligibleFormAssignmentById(
+  formAssignments = [],
+  assignmentId
+) {
+  if (
+    assignmentId === null ||
+    assignmentId === undefined ||
+    typeof assignmentId === "boolean"
+  ) {
+    return null;
+  }
+  const clean = String(assignmentId).trim();
+  if (!/^\d+$/.test(clean)) {
+    return null;
+  }
+  const targetId = Number(clean);
+  if (!Number.isInteger(targetId) || targetId <= 0) {
+    return null;
+  }
+  return (
+    getEligibleFormAssignments(formAssignments).find(
+      (item) => Number(item.assignment_id) === targetId
+    ) || null
+  );
+}
+
+export function buildFormTeacherAcademicOptions(
+  eligibleAssignments = [],
+  { sessionId = "", termId = "" } = {}
+) {
+  const safeAssignments = getEligibleFormAssignments(eligibleAssignments);
+  const selectedSessionKey = String(sessionId || "");
+  const selectedTermKey = String(termId || "");
+
+  const sessionMap = new Map();
+  const termMap = new Map();
+  const classMap = new Map();
+
+  for (const item of safeAssignments) {
+    const itemSessionId = String(item.academic_session_id);
+    const itemTermId = String(item.academic_term_id);
+    const itemClassId = String(item.school_class_id);
+
+    if (!sessionMap.has(itemSessionId)) {
+      sessionMap.set(itemSessionId, {
+        id: Number(item.academic_session_id),
+        name: item.session_name || `Session #${item.academic_session_id}`,
+        is_active: false,
+      });
+    }
+
+    if (selectedSessionKey && itemSessionId === selectedSessionKey) {
+      if (!termMap.has(itemTermId)) {
+        termMap.set(itemTermId, {
+          id: Number(item.academic_term_id),
+          academic_session_id: Number(item.academic_session_id),
+          name: item.term_name || `Term #${item.academic_term_id}`,
+          term_number: item.term_number ?? null,
+          is_active: false,
+        });
+      }
+
+      if (selectedTermKey && itemTermId === selectedTermKey) {
+        if (!classMap.has(itemClassId)) {
+          classMap.set(itemClassId, {
+            id: Number(item.school_class_id),
+            academic_session_id: Number(item.academic_session_id),
+            name:
+              item.class_name ||
+              `${item.class_level || ""} ${item.arm || ""}`.trim() ||
+              `Class #${item.school_class_id}`,
+            level: item.class_level || "",
+            arm: item.arm || "",
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    sessions: Array.from(sessionMap.values()),
+    terms: Array.from(termMap.values()),
+    classes: Array.from(classMap.values()),
+  };
+}
+
+export function isEligibleFormAssignmentSelection(
+  eligibleAssignments = [],
+  { academicSessionId, academicTermId, schoolClassId } = {}
+) {
+  const safeAssignments = getEligibleFormAssignments(eligibleAssignments);
+  const sId = Number(academicSessionId);
+  const tId = Number(academicTermId);
+  const cId = Number(schoolClassId);
+
+  if (
+    !Number.isInteger(sId) ||
+    sId <= 0 ||
+    !Number.isInteger(tId) ||
+    tId <= 0 ||
+    !Number.isInteger(cId) ||
+    cId <= 0
+  ) {
+    return null;
+  }
+
+  return (
+    safeAssignments.find(
+      (item) =>
+        Number(item.academic_session_id) === sId &&
+        Number(item.academic_term_id) === tId &&
+        Number(item.school_class_id) === cId
+    ) || null
+  );
+}
+
+export function resolveFormTeacherInitialPlacement(
+  eligibleAssignments = [],
+  requestedContext = null
+) {
+  const safeAssignments = getEligibleFormAssignments(eligibleAssignments);
+  if (safeAssignments.length === 0) {
+    return {
+      sessionId: "",
+      termId: "",
+      classId: "",
+      singleAssignment: null,
+    };
+  }
+
+  if (safeAssignments.length === 1) {
+    const only = safeAssignments[0];
+    return {
+      sessionId: String(only.academic_session_id),
+      termId: String(only.academic_term_id),
+      classId: String(only.school_class_id),
+      singleAssignment: only,
+    };
+  }
+
+  const reqSession = String(requestedContext?.sessionId || "").trim();
+  const reqTerm = String(requestedContext?.termId || "").trim();
+  const reqClass = String(requestedContext?.classId || "").trim();
+
+  if (reqSession && reqTerm && reqClass) {
+    const exactMatch = isEligibleFormAssignmentSelection(safeAssignments, {
+      academicSessionId: reqSession,
+      academicTermId: reqTerm,
+      schoolClassId: reqClass,
+    });
+    if (exactMatch) {
+      return {
+        sessionId: String(exactMatch.academic_session_id),
+        termId: String(exactMatch.academic_term_id),
+        classId: String(exactMatch.school_class_id),
+        singleAssignment: null,
+      };
+    }
+  }
+
+  const options = buildFormTeacherAcademicOptions(safeAssignments);
+  if (reqSession && options.sessions.some((s) => String(s.id) === reqSession)) {
+    const termOpts = buildFormTeacherAcademicOptions(safeAssignments, {
+      sessionId: reqSession,
+    }).terms;
+    const validTerm =
+      reqTerm && termOpts.some((t) => String(t.id) === reqTerm) ? reqTerm : "";
+    return {
+      sessionId: reqSession,
+      termId: validTerm,
+      classId: "",
+      singleAssignment: null,
+    };
+  }
+
+  if (options.sessions.length === 1) {
+    return {
+      sessionId: String(options.sessions[0].id),
+      termId: "",
+      classId: "",
+      singleAssignment: null,
+    };
+  }
+
+  return {
+    sessionId: "",
+    termId: "",
+    classId: "",
+    singleAssignment: null,
+  };
+}
+
 export function resolveStudentAuthContext(
   user,
   roles = [],
@@ -349,11 +563,13 @@ export function resolveStudentAuthContext(
     safeRoles.includes("ICT_ADMIN");
 
   const isTeacherOnly = !isAdmin && safeRoles.includes("TEACHER");
-  const hasActiveFormAssignments =
-    Array.isArray(teacherFormAssignments) && teacherFormAssignments.length > 0;
+  const eligibleFormAssignments = getEligibleFormAssignments(
+    teacherFormAssignments
+  );
+  const hasActiveFormAssignments = eligibleFormAssignments.length > 0;
 
   const canViewStudents = isTeacherOnly
-    ? hasActiveFormAssignments || safePermissions.includes("view_students")
+    ? hasActiveFormAssignments && safePermissions.includes("view_students")
     : safePermissions.includes("view_students");
 
   const canCreateStudents = isTeacherOnly
@@ -428,10 +644,14 @@ export function resolveStudentPlacementLabels({
       ? matchedSession.name
       : `Session #${academicSessionId}`,
     termLabel: matchedTerm
-      ? `Term ${matchedTerm.term_number} — ${matchedTerm.name}`
+      ? matchedTerm.term_number !== undefined &&
+        matchedTerm.term_number !== null
+        ? `Term ${matchedTerm.term_number} — ${matchedTerm.name}`
+        : matchedTerm.name
       : `Term #${academicTermId}`,
     classLabel: matchedClass
-      ? `${matchedClass.level} ${matchedClass.arm}`.trim()
+      ? matchedClass.name ||
+        `${matchedClass.level || ""} ${matchedClass.arm || ""}`.trim()
       : `Class #${schoolClassId}`,
   };
 }

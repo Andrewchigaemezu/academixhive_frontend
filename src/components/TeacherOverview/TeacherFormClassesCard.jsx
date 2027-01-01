@@ -13,7 +13,6 @@ function TeacherFormClassesCard({
   const safeForm = Array.isArray(formAssignments) ? formAssignments : [];
   const safeStats = Array.isArray(formClassStats) ? formClassStats : [];
   const permSet = new Set(permissions);
-  const canViewStudents = permSet.has("view_students");
   const canViewScores =
     permSet.has("enter_scores") || permSet.has("view_score_sheets");
 
@@ -129,16 +128,22 @@ function TeacherFormClassesCard({
                 )}
 
                 <div className={styles.actionsRow}>
-                  {canViewStudents && (
-                    <Link
-                      to="/dashboard/students"
-                      className={styles.actionLink}
-                    >
-                      <P12B className={styles.actionLinkText}>
-                        Form Class Students →
-                      </P12B>
-                    </Link>
-                  )}
+                  <Link
+                    to={`/dashboard/my-classes/${fa.assignment_id}`}
+                    className={styles.actionLink}
+                  >
+                    <P12B className={styles.actionLinkText}>
+                      Open Class →
+                    </P12B>
+                  </Link>
+                  <Link
+                    to={`/dashboard/my-classes/${fa.assignment_id}/register`}
+                    className={styles.secondaryLink}
+                  >
+                    <P12B className={styles.secondaryLinkText}>
+                      Register Student →
+                    </P12B>
+                  </Link>
                   <Link
                     to="/dashboard/my-assignments"
                     className={styles.secondaryLink}

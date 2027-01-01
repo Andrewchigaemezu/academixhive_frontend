@@ -128,3 +128,74 @@
   min-height: 4.2rem;
   padding: 0 2rem;
 }
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.fixedBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--supporting-lighter);
+  border: 1px solid color-mix(in srgb, var(--supporting) 30%, transparent);
+  color: var(--supporting-dark);
+}
+
+.fixedBadgeText {
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  color: inherit;
+  margin: 0;
+}
+
+.lockedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.lockedItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.lockedLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.lockedValue {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 1.6rem;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

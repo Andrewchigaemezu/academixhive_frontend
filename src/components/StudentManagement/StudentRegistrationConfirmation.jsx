@@ -11,6 +11,9 @@ function StudentRegistrationConfirmation({
   student = null,
   placement = null,
   canViewStudents = false,
+  studentProfileUrl = "",
+  backToClassUrl = "",
+  backToClassLabel = "Back to Class Details",
   onRegisterAnother,
   onDismiss,
 }) {
@@ -121,9 +124,17 @@ function StudentRegistrationConfirmation({
             </Button>
           )}
 
+          {backToClassUrl && (
+            <Link to={backToClassUrl} className={styles.viewDetailsLink}>
+              <P12B className={styles.viewDetailsText}>
+                {backToClassLabel}
+              </P12B>
+            </Link>
+          )}
+
           {canViewStudents && student.id && (
             <Link
-              to={`/dashboard/students/${student.id}`}
+              to={studentProfileUrl || `/dashboard/students/${student.id}`}
               className={styles.viewDetailsLink}
             >
               <P12B className={styles.viewDetailsText}>

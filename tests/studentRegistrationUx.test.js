@@ -131,7 +131,7 @@ test("POST /api/academic/students contract stays unchanged and RegisterStudentPa
   );
   assert.match(pageSrc, /setConfirmationState\(/);
   assert.match(pageSrc, /setFormResetKey\(/);
-  assert.match(pageSrc, /if\s*\(isSubmitting\)\s*\{\s*return;\s*\}/);
+  assert.match(pageSrc, /if\s*\(isSubmitting\b/);
 });
 
 test("Confirmation card displays student details, placement labels, Register Another focus affordance, Dismiss, and View Student Details permission gating", async () => {

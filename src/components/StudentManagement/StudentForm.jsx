@@ -26,6 +26,7 @@ function isIsoDateNotFuture(dateStr) {
 function StudentForm({
   mode = "create",
   initialValues = null,
+  lockedPlacement = null,
   sessions = [],
   terms = [],
   classes = [],
@@ -35,6 +36,7 @@ function StudentForm({
   loadingPlacementOptions = false,
   isSubmitting = false,
   apiError = "",
+  placementNotice = "",
   registrationNumberInputRef = null,
   onSessionChange,
   onTermChange,
@@ -68,14 +70,26 @@ function StudentForm({
           "Registration number must not exceed 50 characters.";
       }
 
-      if (!selectedSessionId) {
-        errors.academic_session_id = "Academic session is required.";
-      }
-      if (!selectedTermId) {
-        errors.academic_term_id = "Academic term is required.";
-      }
-      if (!selectedClassId) {
-        errors.school_class_id = "Class is required.";
+      if (lockedPlacement) {
+        if (!Number(lockedPlacement.academicSessionId)) {
+          errors.academic_session_id = "Academic session is required.";
+        }
+        if (!Number(lockedPlacement.academicTermId)) {
+          errors.academic_term_id = "Academic term is required.";
+        }
+        if (!Number(lockedPlacement.schoolClassId)) {
+          errors.school_class_id = "Class is required.";
+        }
+      } else {
+        if (!selectedSessionId) {
+          errors.academic_session_id = "Academic session is required.";
+        }
+        if (!selectedTermId) {
+          errors.academic_term_id = "Academic term is required.";
+        }
+        if (!selectedClassId) {
+          errors.school_class_id = "Class is required.";
+        }
       }
     }
 
@@ -142,9 +156,15 @@ function StudentForm({
       other_name: otherName.trim(),
       gender: gender.trim(),
       date_of_birth: dateOfBirth.trim(),
-      academic_session_id: Number(selectedSessionId),
-      academic_term_id: Number(selectedTermId),
-      school_class_id: Number(selectedClassId),
+      academic_session_id: Number(
+        lockedPlacement ? lockedPlacement.academicSessionId : selectedSessionId
+      ),
+      academic_term_id: Number(
+        lockedPlacement ? lockedPlacement.academicTermId : selectedTermId
+      ),
+      school_class_id: Number(
+        lockedPlacement ? lockedPlacement.schoolClassId : selectedClassId
+      ),
     });
   }
 
@@ -288,14 +308,64 @@ function StudentForm({
           aria-label="Initial academic placement"
         >
           <div className={styles.sectionHeader}>
-            <H4B className={styles.sectionTitle}>Initial Academic Placement</H4B>
+            <div className={styles.sectionHeaderRow}>
+              <H4B className={styles.sectionTitle}>
+                Initial Academic Placement
+              </H4B>
+              {lockedPlacement && (
+                <span className={styles.fixedBadge}>
+                  <P12 className={styles.fixedBadgeText}>
+                    Fixed by Assignment
+                  </P12>
+                </span>
+              )}
+            </div>
             <P12 className={styles.sectionSubtitle}>
-              The registration endpoint atomically creates enrollment and the
-              student&apos;s initial term placement.
+              {lockedPlacement
+                ? "Academic session, term, and class are locked to your selected Form Teacher assignment and cannot be modified."
+                : placementNotice ||
+                  "The registration endpoint atomically creates enrollment and the student's initial term placement."}
             </P12>
           </div>
 
-          <div className={styles.grid}>
+          {lockedPlacement ? (
+            <dl
+              className={styles.lockedGrid}
+              aria-label="Fixed assignment placement context"
+            >
+              <div className={styles.lockedItem}>
+                <dt>
+                  <P12 className={styles.lockedLabel}>Academic Session</P12>
+                </dt>
+                <dd>
+                  <P14B className={styles.lockedValue}>
+                    {lockedPlacement.sessionLabel || "—"}
+                  </P14B>
+                </dd>
+              </div>
+              <div className={styles.lockedItem}>
+                <dt>
+                  <P12 className={styles.lockedLabel}>Academic Term</P12>
+                </dt>
+                <dd>
+                  <P14B className={styles.lockedValue}>
+                    {lockedPlacement.termLabel || "—"}
+                  </P14B>
+                </dd>
+              </div>
+              <div className={styles.lockedItem}>
+                <dt>
+                  <P12 className={styles.lockedLabel}>Class &amp; Arm</P12>
+                </dt>
+                <dd>
+                  <P14B className={styles.lockedValue}>
+                    {lockedPlacement.classLabel || "—"}
+                  </P14B>
+                </dd>
+              </div>
+            </dl>
+          ) : (
+            <div className={styles.grid}>
             <div className={styles.field}>
               <label htmlFor="reg-session-select" className={styles.label}>
                 <P14B className={styles.labelText}>
@@ -380,7 +450,9 @@ function StudentForm({
                 </option>
                 {terms.map((t) => (
                   <option key={t.id} value={t.id}>
-                    Term {t.term_number} — {t.name}
+                    {t.term_number !== undefined && t.term_number !== null
+                      ? `Term ${t.term_number} — ${t.name}`
+                      : t.name}
                     {t.is_active ? " (Active)" : ""}
                   </option>
                 ))}
@@ -430,7 +502,7 @@ function StudentForm({
                 </option>
                 {classes.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.level} {c.arm}
+                    {c.name || `${c.level || ""} ${c.arm || ""}`.trim()}
                   </option>
                 ))}
               </select>
@@ -441,6 +513,7 @@ function StudentForm({
               )}
             </div>
           </div>
+          )}
 
           <div className={styles.photoNotice}>
             <P14B className={styles.photoTitle}>Passport Photograph</P14B>

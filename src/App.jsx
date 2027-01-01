@@ -31,6 +31,15 @@ import DashboardLayoutPage, {
 import FormTeacherAssignmentsPage, {
   loader as formTeacherAssignmentsLoader,
 } from "./pages/FormTeacherAssignmentsPage";
+import FormTeacherClassDetailsPage, {
+  loader as formTeacherClassDetailsLoader,
+} from "./pages/FormTeacherClassDetailsPage";
+import FormTeacherRegisterStudentPage, {
+  loader as formTeacherRegisterStudentLoader,
+} from "./pages/FormTeacherRegisterStudentPage";
+import MyClassesPage, {
+  loader as myClassesLoader,
+} from "./pages/MyClassesPage";
 import ForgotPasswordPage, {
   loader as forgotPasswordLoader,
 } from "./pages/ForgotPasswordPage";
@@ -277,6 +286,26 @@ const router = createBrowserRouter([
         path: "my-assignments",
         element: <MyTeachingAssignmentsPage />,
         loader: myTeachingAssignmentsLoader,
+      },
+      {
+        path: "my-classes",
+        children: [
+          {
+            index: true,
+            element: <MyClassesPage />,
+            loader: myClassesLoader,
+          },
+          {
+            path: ":assignmentId",
+            element: <FormTeacherClassDetailsPage />,
+            loader: formTeacherClassDetailsLoader,
+          },
+          {
+            path: ":assignmentId/register",
+            element: <FormTeacherRegisterStudentPage />,
+            loader: formTeacherRegisterStudentLoader,
+          },
+        ],
       },
       {
         path: "academic",

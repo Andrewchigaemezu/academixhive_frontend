@@ -170,6 +170,9 @@ function MyTeachingAssignments({
                       <th scope="col">
                         <P12B className={styles.thLabel}>Status</P12B>
                       </th>
+                      <th scope="col">
+                        <P12B className={styles.thLabel}>Action</P12B>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -194,6 +197,20 @@ function MyTeachingAssignments({
                           <AssignmentStatusBadge
                             isActive={item.is_active !== false}
                           />
+                        </td>
+                        <td>
+                          {item.is_active !== false ? (
+                            <Link
+                              to={`/dashboard/my-classes/${item.assignment_id}`}
+                              className={styles.backLink}
+                            >
+                              <P12B className={styles.backLinkText}>
+                                Open Class →
+                              </P12B>
+                            </Link>
+                          ) : (
+                            <P12 className={styles.cellText}>—</P12>
+                          )}
                         </td>
                       </tr>
                     ))}

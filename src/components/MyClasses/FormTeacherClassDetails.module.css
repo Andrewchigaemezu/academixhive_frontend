@@ -1,0 +1,385 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.headerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.2rem 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--supporting) 7%, var(--surface)) 100%
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+.backLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.headerMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.moduleBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--supporting);
+  color: var(--text-inverse);
+}
+
+.moduleBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.heading {
+  font-size: 2.5rem !important;
+  line-height: 1.2;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.45rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.registerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.2rem;
+  padding: 0 1.8rem;
+  border-radius: 0.85rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.registerBtn:hover {
+  background-color: var(--primary-hover);
+}
+
+.registerBtnText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.refreshBtn {
+  min-height: 4.2rem;
+  padding: 0 1.6rem;
+}
+
+.contextGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.contextItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.95rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.contextLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.contextValue {
+  font-size: 1.45rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.contextText {
+  font-size: 1.4rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.toolbarCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 1.6rem 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1 1 34rem;
+  min-width: 0;
+}
+
+.searchLabel {
+  color: var(--tertiary);
+}
+
+.searchLabelText {
+  font-size: 1.2rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.searchInputRow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 4.1rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.clearBtn {
+  min-height: 4.1rem;
+  padding: 0 1.3rem;
+}
+
+.toolbarMeta {
+  display: flex;
+  align-items: center;
+}
+
+.countSummary {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.paginationCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.4rem 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.pageSizeGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pageSizeLabel {
+  font-size: 1.25rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.pageSizeSelect {
+  min-height: 3.6rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.pageControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pageNavBtn {
+  min-height: 3.6rem;
+  padding: 0 1.2rem;
+}
+
+.pageNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pageNumberBtn {
+  min-width: 3.6rem;
+  min-height: 3.6rem;
+  padding: 0 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pageNumberBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pageNumberActive {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.pageNumberActive:hover {
+  color: var(--text-inverse);
+}
+
+.stateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.stateActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 1.5rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.backBtn:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-lighter);
+}
+
+.backBtnText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .headerCard {
+    padding: 1.7rem;
+  }
+
+  .heading {
+    font-size: 2.1rem !important;
+  }
+
+  .headerActions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .registerBtn,
+  .refreshBtn {
+    width: 100%;
+  }
+
+  .toolbarCard,
+  .paginationCard {
+    padding: 1.4rem;
+  }
+}

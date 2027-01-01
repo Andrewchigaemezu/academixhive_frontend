@@ -1,0 +1,324 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.headerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.2rem 2.4rem;
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--primary) 7%, var(--surface)) 100%
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.headerTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 72rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.moduleBadge,
+.schoolBadge,
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+}
+
+.moduleBadge {
+  background-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.moduleBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.schoolBadge {
+  background-color: var(--supporting-lighter);
+  border: 1px solid color-mix(in srgb, var(--supporting) 30%, transparent);
+  color: var(--supporting-dark);
+}
+
+.schoolBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.countBadge {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--tertiary);
+}
+
+.countBadgeText {
+  font-size: 1.15rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.heading {
+  font-size: 2.5rem !important;
+  line-height: 1.2;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.45rem !important;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.refreshBtn {
+  min-height: 4rem;
+  padding: 0 1.6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(31rem, 1fr));
+  gap: 1.8rem;
+}
+
+.classCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2rem 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.classCard:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.classTitle {
+  font-size: 1.9rem !important;
+  line-height: 1.25;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.levelArm {
+  font-size: 1.2rem !important;
+  color: var(--muted);
+  margin: 0;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.85rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+}
+
+.metaLabel {
+  font-size: 1.1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.metaValue {
+  font-size: 1.35rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.metaValueStrong {
+  font-size: 1.4rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.openClassBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 4.2rem;
+  padding: 0 1.6rem;
+  border-radius: 0.85rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+
+.openClassBtn:hover {
+  background-color: var(--primary-hover);
+}
+
+.openClassBtnText {
+  font-size: 1.3rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.stateCard,
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2.2rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.emptyCard {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background-color: var(--background);
+}
+
+.emptyTitle {
+  font-size: 1.75rem !important;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.emptyBody {
+  font-size: 1.4rem !important;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 66rem;
+  margin: 0;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.secondaryBtn,
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0 1.5rem;
+  border-radius: 0.85rem;
+  text-decoration: none;
+}
+
+.secondaryBtn {
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--primary);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-lighter);
+}
+
+.backLink {
+  color: var(--supporting-dark);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.secondaryBtnText,
+.backLinkText {
+  font-size: 1.25rem !important;
+  color: inherit;
+  margin: 0;
+}
+
+.skeletonCard {
+  height: 28rem;
+  border-radius: 1.3rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-hover);
+}
+
+@media (max-width: 640px) {
+  .headerCard {
+    padding: 1.7rem;
+  }
+
+  .heading {
+    font-size: 2.1rem !important;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .classCard {
+    padding: 1.7rem;
+  }
+}

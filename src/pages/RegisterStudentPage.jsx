@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { Link, useLoaderData, useNavigate, useRevalidator } from "react-router-dom";
+import {
+  Link,
+  redirect,
+  useLoaderData,
+  useNavigate,
+  useRevalidator,
+} from "react-router-dom";
 import {
   getAcademicClasses,
   getAcademicSessions,
@@ -13,7 +19,6 @@ import {
   resolveStudentAuthContext,
   resolveStudentPlacementLabels,
 } from "../api/studentsApi";
-import { getMyTeachingAssignments } from "../api/teacherAssignmentsApi";
 import store from "../app/store";
 import FormError from "../components/shared/FormError";
 import StudentForm from "../components/StudentManagement/StudentForm";
@@ -27,6 +32,22 @@ import {
 } from "../features/auth/authSlice";
 import { ensureAuthInitialized } from "../features/auth/authThunks";
 
+function emptyRegistrationLoaderData({
+  loadedSchoolId = null,
+  errorMessage = "",
+} = {}) {
+  return {
+    loadedSchoolId,
+    sessions: [],
+    initialSessionId: "",
+    initialTermId: "",
+    initialClassId: "",
+    initialTerms: [],
+    initialClasses: [],
+    errorMessage,
+  };
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export async function loader({ request }) {
   try {
@@ -35,15 +56,7 @@ export async function loader({ request }) {
     );
 
     if (!user) {
-      return {
-        loadedSchoolId: null,
-        teacherFormAssignments: null,
-        sessions: [],
-        initialSessionId: "",
-        initialTerms: [],
-        initialClasses: [],
-        errorMessage: "",
-      };
+      return emptyRegistrationLoaderData();
     }
 
     const state = store.getState();
@@ -51,23 +64,15 @@ export async function loader({ request }) {
     const permissions = selectUserPermissions(state);
     const activeSchool = selectActiveSchool(state);
 
-    let teacherFormAssignments = null;
     const isAdmin =
       roles.includes("SUPER_ADMIN") ||
       roles.includes("PRINCIPAL") ||
       roles.includes("ICT_ADMIN");
 
+    // Teachers (both Form Teachers and Subject-only Teachers) must use the
+    // dedicated My Classes workflow rather than the general admin registration form.
     if (!isAdmin && roles.includes("TEACHER")) {
-      try {
-        const myData = await getMyTeachingAssignments({
-          signal: request.signal,
-        });
-        teacherFormAssignments = Array.isArray(myData?.form_teacher_assignments)
-          ? myData.form_teacher_assignments
-          : [];
-      } catch {
-        teacherFormAssignments = [];
-      }
+      return redirect("/dashboard/my-classes");
     }
 
     const authCtx = resolveStudentAuthContext(
@@ -75,19 +80,13 @@ export async function loader({ request }) {
       roles,
       permissions,
       activeSchool,
-      teacherFormAssignments
+      null
     );
 
     if (!authCtx.canCreateStudents || !authCtx.targetSchoolId) {
-      return {
+      return emptyRegistrationLoaderData({
         loadedSchoolId: authCtx.targetSchoolId,
-        teacherFormAssignments,
-        sessions: [],
-        initialSessionId: "",
-        initialTerms: [],
-        initialClasses: [],
-        errorMessage: "",
-      };
+      });
     }
 
     const schoolParam = authCtx.isSuperAdmin
@@ -101,15 +100,9 @@ export async function loader({ request }) {
     const safeSessions = Array.isArray(sessionsList) ? sessionsList : [];
 
     if (safeSessions.length === 0) {
-      return {
+      return emptyRegistrationLoaderData({
         loadedSchoolId: authCtx.targetSchoolId,
-        teacherFormAssignments,
-        sessions: [],
-        initialSessionId: "",
-        initialTerms: [],
-        initialClasses: [],
-        errorMessage: "",
-      };
+      });
     }
 
     const defaultSession =
@@ -125,9 +118,10 @@ export async function loader({ request }) {
 
     return {
       loadedSchoolId: authCtx.targetSchoolId,
-      teacherFormAssignments,
       sessions: safeSessions,
       initialSessionId: String(defaultSession.id),
+      initialTermId: "",
+      initialClassId: "",
       initialTerms: Array.isArray(termsList) ? termsList : [],
       initialClasses: Array.isArray(classesList) ? classesList : [],
       errorMessage: "",
@@ -135,26 +129,12 @@ export async function loader({ request }) {
   } catch (error) {
     const normalized = normalizeApiError(error);
     if (normalized.isCanceled) {
-      return {
-        loadedSchoolId: null,
-        teacherFormAssignments: null,
-        sessions: [],
-        initialSessionId: "",
-        initialTerms: [],
-        initialClasses: [],
-        errorMessage: "",
-      };
+      return emptyRegistrationLoaderData();
     }
-    return {
-      loadedSchoolId: null,
-      teacherFormAssignments: null,
-      sessions: [],
-      initialSessionId: "",
-      initialTerms: [],
-      initialClasses: [],
+    return emptyRegistrationLoaderData({
       errorMessage:
         normalized.message || "Unable to load registration options.",
-    };
+    });
   }
 }
 
@@ -173,7 +153,7 @@ export default function RegisterStudentPage() {
     roles,
     permissions,
     activeSchool,
-    loaderData.teacherFormAssignments
+    null
   );
 
   const [placementState, setPlacementState] = useState({
@@ -214,47 +194,27 @@ export default function RegisterStudentPage() {
   const effectiveSessionId = syncedToLoader
     ? placementState.sessionId
     : loaderData.initialSessionId || "";
-  const rawTerms = syncedToLoader
+  const effectiveTermId = syncedToLoader
+    ? placementState.termId
+    : loaderData.initialTermId || "";
+  const effectiveClassId = syncedToLoader
+    ? placementState.classId
+    : loaderData.initialClassId || "";
+
+  const availableSessions = loaderData.sessions || [];
+  const availableTerms = syncedToLoader
     ? placementState.terms
     : loaderData.initialTerms || [];
-  const rawClasses = syncedToLoader
+  const availableClasses = syncedToLoader
     ? placementState.classes
     : loaderData.initialClasses || [];
-  const effectiveTermId = syncedToLoader ? placementState.termId : "";
-  const effectiveClassId = syncedToLoader ? placementState.classId : "";
-
-  const formAssignments = Array.isArray(loaderData.teacherFormAssignments)
-    ? loaderData.teacherFormAssignments
-    : [];
-
-  const availableSessions = authContext.isTeacherOnly
-    ? (loaderData.sessions || []).filter((s) =>
-        formAssignments.some((a) => a.academic_session_id === s.id)
-      )
-    : loaderData.sessions || [];
-
-  const availableTerms = authContext.isTeacherOnly
-    ? rawTerms.filter((t) =>
-        formAssignments.some((a) => a.academic_term_id === t.id)
-      )
-    : rawTerms;
-
-  const availableClasses = authContext.isTeacherOnly
-    ? rawClasses.filter((c) =>
-        formAssignments.some(
-          (a) =>
-            a.school_class_id === c.id &&
-            (!effectiveTermId ||
-              String(a.academic_term_id) === String(effectiveTermId))
-        )
-      )
-    : rawClasses;
 
   async function handleSessionChange(nextSessionId) {
     setApiError("");
     setPlacementLoadError("");
 
-    if (!nextSessionId) {
+    const cleanSessionId = String(nextSessionId || "");
+    if (!cleanSessionId) {
       setPlacementState({
         baseSchoolId: loaderData.loadedSchoolId,
         sessionId: "",
@@ -268,7 +228,7 @@ export default function RegisterStudentPage() {
 
     setPlacementState({
       baseSchoolId: loaderData.loadedSchoolId,
-      sessionId: String(nextSessionId),
+      sessionId: cleanSessionId,
       termId: "",
       classId: "",
       terms: [],
@@ -281,16 +241,16 @@ export default function RegisterStudentPage() {
         ? authContext.targetSchoolId
         : undefined;
       const [termsList, classesList] = await Promise.all([
-        getAcademicTerms(Number(nextSessionId)),
+        getAcademicTerms(Number(cleanSessionId)),
         getAcademicClasses({
-          academicSessionId: Number(nextSessionId),
+          academicSessionId: Number(cleanSessionId),
           schoolId: schoolParam,
         }),
       ]);
 
       setPlacementState({
         baseSchoolId: loaderData.loadedSchoolId,
-        sessionId: String(nextSessionId),
+        sessionId: cleanSessionId,
         termId: "",
         classId: "",
         terms: Array.isArray(termsList) ? termsList : [],
@@ -313,8 +273,8 @@ export default function RegisterStudentPage() {
       sessionId: effectiveSessionId,
       termId: String(nextTermId || ""),
       classId: "",
-      terms: rawTerms,
-      classes: rawClasses,
+      terms: availableTerms,
+      classes: availableClasses,
     });
   }
 
@@ -325,13 +285,13 @@ export default function RegisterStudentPage() {
       sessionId: effectiveSessionId,
       termId: effectiveTermId,
       classId: String(nextClassId || ""),
-      terms: rawTerms,
-      classes: rawClasses,
+      terms: availableTerms,
+      classes: availableClasses,
     });
   }
 
   async function handleSubmitRegistration(values) {
-    if (isSubmitting) {
+    if (isSubmitting || authContext.isTeacherOnly) {
       return;
     }
 
@@ -406,21 +366,28 @@ export default function RegisterStudentPage() {
       sectionTitle="Register Student"
       sectionDescription="Register a new student and establish their initial academic session, term, and class placement."
     >
-      {!authContext.canCreateStudents ? (
-        <FormError
-          variant="error"
-          title="Student registration permission required"
-          message={
-            authContext.isTeacherOnly
-              ? "Only active Form Teachers (in their assigned class/term) or authorized administrators may register students."
-              : "Your role does not hold create_students permission for this school."
-          }
-        />
+      {authContext.isTeacherOnly ? (
+        <div>
+          <FormError
+            variant="warning"
+            title="Use My Classes for student registration"
+            message="Form Teachers register students directly within an assigned class on the My Classes page."
+          />
+          <div style={{ marginTop: "1.2rem" }}>
+            <Link to="/dashboard/my-classes">Open My Classes →</Link>
+          </div>
+        </div>
       ) : loaderData.errorMessage ? (
         <FormError
           variant="error"
           title="Unable to initialize student registration"
           message={loaderData.errorMessage}
+        />
+      ) : !authContext.canCreateStudents ? (
+        <FormError
+          variant="error"
+          title="Student registration permission required"
+          message="Your role does not hold create_students permission for this school."
         />
       ) : availableSessions.length === 0 ? (
         <div>
@@ -464,7 +431,13 @@ export default function RegisterStudentPage() {
             onTermChange={handleTermChange}
             onClassChange={handleClassChange}
             onSubmit={handleSubmitRegistration}
-            onCancel={() => navigate("/dashboard/students")}
+            onCancel={() =>
+              navigate(
+                authContext.canViewStudents
+                  ? "/dashboard/students"
+                  : "/dashboard"
+              )
+            }
           />
         </div>
       )}

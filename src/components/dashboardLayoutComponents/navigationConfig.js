@@ -66,12 +66,20 @@ export const DASHBOARD_NAV_ITEMS = [
     label: "Student Management",
     to: "/dashboard/students",
     icon: "students",
+    allowedRoles: [ROLES.SUPER_ADMIN, ROLES.PRINCIPAL, ROLES.ICT_ADMIN],
     requiredPermissions: [
       "view_students",
       "create_students",
       "edit_students",
       "move_students",
     ],
+  },
+  {
+    id: "my-classes",
+    label: "My Classes",
+    to: "/dashboard/my-classes",
+    icon: "classes",
+    allowedRoles: [ROLES.TEACHER],
   },
   {
     id: "teacher-assignments",

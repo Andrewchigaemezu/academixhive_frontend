@@ -9,6 +9,7 @@ import {
 import { normalizeApiError } from "../api/apiClient";
 import {
   deactivateStudent,
+  findEligibleFormAssignmentById,
   formatStudentFullName,
   getStudent,
   reactivateStudent,
@@ -37,6 +38,7 @@ export async function loader({ request, params }) {
     if (!user) {
       return {
         teacherFormAssignments: null,
+        originAssignment: null,
         student: null,
         errorMessage: "",
         errorStatus: null,
@@ -49,10 +51,16 @@ export async function loader({ request, params }) {
     const activeSchool = selectActiveSchool(state);
 
     let teacherFormAssignments = null;
+    let originAssignment = null;
     const isAdmin =
       roles.includes("SUPER_ADMIN") ||
       roles.includes("PRINCIPAL") ||
       roles.includes("ICT_ADMIN");
+
+    const url = new URL(request.url);
+    const requestedAssignmentId = (
+      url.searchParams.get("assignmentId") || ""
+    ).trim();
 
     if (!isAdmin && roles.includes("TEACHER")) {
       try {
@@ -64,6 +72,23 @@ export async function loader({ request, params }) {
           : [];
       } catch {
         teacherFormAssignments = [];
+      }
+
+      if (requestedAssignmentId) {
+        originAssignment = findEligibleFormAssignmentById(
+          teacherFormAssignments,
+          requestedAssignmentId
+        );
+        if (!originAssignment) {
+          return {
+            teacherFormAssignments,
+            originAssignment: null,
+            student: null,
+            errorMessage:
+              "The requested Form Teacher class assignment is not active or authorized for your account.",
+            errorStatus: 403,
+          };
+        }
       }
     }
 
@@ -78,6 +103,7 @@ export async function loader({ request, params }) {
     if (!authCtx.canViewStudents) {
       return {
         teacherFormAssignments,
+        originAssignment,
         student: null,
         errorMessage:
           "Your account does not hold permission to view student profiles.",
@@ -89,6 +115,7 @@ export async function loader({ request, params }) {
 
     return {
       teacherFormAssignments,
+      originAssignment,
       student,
       errorMessage: "",
       errorStatus: null,
@@ -98,6 +125,7 @@ export async function loader({ request, params }) {
     if (normalized.isCanceled) {
       return {
         teacherFormAssignments: null,
+        originAssignment: null,
         student: null,
         errorMessage: "",
         errorStatus: null,
@@ -106,6 +134,7 @@ export async function loader({ request, params }) {
 
     return {
       teacherFormAssignments: null,
+      originAssignment: null,
       student: null,
       errorMessage:
         normalized.message || "Unable to load this student profile.",
@@ -211,6 +240,15 @@ export default function StudentProfilePage() {
     }
   }
 
+  const profileBackLink = loaderData.originAssignment
+    ? {
+        to: `/dashboard/my-classes/${loaderData.originAssignment.assignment_id}`,
+        label: `Back to ${loaderData.originAssignment.class_name}`,
+      }
+    : authContext.isTeacherOnly
+      ? { to: "/dashboard/my-classes", label: "Back to My Classes" }
+      : { to: "/dashboard/students", label: "Back to Student Directory" };
+
   return (
     <StudentManagementShell
       authContext={authContext}
@@ -218,7 +256,7 @@ export default function StudentProfilePage() {
         student ? formatStudentFullName(student) : "Student Profile"
       }
       sectionDescription="Inspect student biodata, edit supported identity fields, and manage student active status."
-      backLink={{ to: "/dashboard/students", label: "Back to Student Directory" }}
+      backLink={profileBackLink}
       showTabs={false}
       requireSchoolContext={false}
     >
